@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package clientMR;
+
+option go_package = "clientMR/grpc-server/proto";
+
+service ClientMR {
+  rpc DoMonotonicRead(MonotonicReadRequest) returns (MonotonicReadResponse);
+  rpc DoMonotonicWrite(MonotonicWriteRequest) returns (MonotonicWriteResponse);
+}
+
+message MonotonicReadRequest {
+  string client_id = 1;
+  string flight_id = 2;
+}
+
+message MonotonicReadResponse {
+  bool ok = 1;
+  string seat = 2;
+  string message = 3;
+}
+
+message MonotonicWriteRequest {
+  string client_id = 1;
+  string request_id = 2;
+  string flight_id = 3;
+  string seat = 4;
+}
+
+message MonotonicWriteResponse {
+  bool ok = 1;
+  string message = 2;
+}

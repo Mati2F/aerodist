@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package client_ryw;
+option go_package = "grpc-server/proto";
+
+// ====================
+// Mensajes Cliente RYW
+// ====================
+
+message CheckInRequest {
+  string client_id = 1;
+  string flight_id = 2;
+  string seat = 3;
+}
+
+message CheckInResponse {
+  bool ok = 1;
+  string message = 2;
+  string confirmed_seat = 3;
+}
+
+message BoardingPassRequest {
+  bool ok = 1;
+  string seat = 2;
+  string message = 3;
+}
+
+message BoardingPassResponse {
+  bool ok = 1;
+  string seat = 2;
+  string message = 3;
+}
+
+// ====================
+// Servicio Cliente RYW
+// ====================
+
+service ClientRYW {
+  // Simula una operación de check-in
+  rpc DoCheckIn(CheckInRequest) returns (CheckInResponse);
+  rpc GetBoardingPass(BoardingPassRequest) returns (BoardingPassResponse);
+}

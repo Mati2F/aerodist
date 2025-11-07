@@ -1,0 +1,54 @@
+syntax = "proto3";
+
+package datanode;
+option go_package = "grpc-server/proto";
+
+// =========================
+// Mensajes del Datanode
+// =========================
+
+message Flight {
+  string id = 1;
+  string status = 2;
+  string gate = 3;
+  map<string, uint64> vector_clock = 4;
+}
+
+message FlightUpdate {
+  Flight flight = 1;
+  string source = 2;
+}
+
+message FlightRequest {
+  string flight_id = 1;
+  map<string, uint64> known_version = 2; // para monotonic reads
+}
+
+message FlightResponse {
+  Flight flight = 1;
+}
+
+message GossipMessage {
+  repeated Flight flights = 1;
+  string sender = 2;
+}
+
+message Ack {
+  bool ok = 1;
+  string message = 2;
+}
+
+// ====================
+// Servicio Datanode
+// ====================
+
+service Datanode {
+  // Aplicar una actualización (del Broker)
+  rpc ApplyUpdate(FlightUpdate) returns (Ack);
+
+  // Obtener estado actual de un vuelo
+  rpc GetFlight(FlightRequest) returns (FlightResponse);
+
+  // Sincronización entre Datanodes
+  rpc GossipSync(GossipMessage) returns (Ack);
+}

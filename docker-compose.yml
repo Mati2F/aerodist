@@ -1,0 +1,21 @@
+version: '3.9'
+services:
+  broker:
+    build: ./broker
+    ports: ["50051:50051"]
+  coordinator:
+    build: ./coordinator
+    ports: ["50053:50053"]
+  datanode1:
+    build: ./datanode
+    environment: [ "NODE_ID=1" ]
+  datanode2:
+    build: ./datanode
+    environment: [ "NODE_ID=2" ]
+  datanode3:
+    build: ./datanode
+    environment: [ "NODE_ID=3" ]
+  consensus1:
+    build: ./consensus
+  client_ryw:
+    build: ./client_ryw
