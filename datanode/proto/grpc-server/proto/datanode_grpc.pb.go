@@ -4,7 +4,7 @@
 // - protoc             v3.21.12
 // source: datanode.proto
 
-package proto
+package dnpb
 
 import (
 	context "context"
@@ -19,183 +19,139 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	Datanode_ApplyUpdate_FullMethodName = "/datanode.Datanode/ApplyUpdate"
-	Datanode_GetFlight_FullMethodName   = "/datanode.Datanode/GetFlight"
-	Datanode_GossipSync_FullMethodName  = "/datanode.Datanode/GossipSync"
+	DataNode_StoreSeat_FullMethodName = "/datanode.DataNode/StoreSeat"
+	DataNode_GetSeat_FullMethodName   = "/datanode.DataNode/GetSeat"
 )
 
-// DatanodeClient is the client API for Datanode service.
+// DataNodeClient is the client API for DataNode service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
-type DatanodeClient interface {
-	// Aplicar una actualización (del Broker)
-	ApplyUpdate(ctx context.Context, in *FlightUpdate, opts ...grpc.CallOption) (*Ack, error)
-	// Obtener estado actual de un vuelo
-	GetFlight(ctx context.Context, in *FlightRequest, opts ...grpc.CallOption) (*FlightResponse, error)
-	// Sincronización entre Datanodes
-	GossipSync(ctx context.Context, in *GossipMessage, opts ...grpc.CallOption) (*Ack, error)
+type DataNodeClient interface {
+	StoreSeat(ctx context.Context, in *SeatRequest, opts ...grpc.CallOption) (*SeatResponse, error)
+	GetSeat(ctx context.Context, in *SeatQuery, opts ...grpc.CallOption) (*SeatResponse, error)
 }
 
-type datanodeClient struct {
+type dataNodeClient struct {
 	cc grpc.ClientConnInterface
 }
 
-func NewDatanodeClient(cc grpc.ClientConnInterface) DatanodeClient {
-	return &datanodeClient{cc}
+func NewDataNodeClient(cc grpc.ClientConnInterface) DataNodeClient {
+	return &dataNodeClient{cc}
 }
 
-func (c *datanodeClient) ApplyUpdate(ctx context.Context, in *FlightUpdate, opts ...grpc.CallOption) (*Ack, error) {
+func (c *dataNodeClient) StoreSeat(ctx context.Context, in *SeatRequest, opts ...grpc.CallOption) (*SeatResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(Ack)
-	err := c.cc.Invoke(ctx, Datanode_ApplyUpdate_FullMethodName, in, out, cOpts...)
+	out := new(SeatResponse)
+	err := c.cc.Invoke(ctx, DataNode_StoreSeat_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *datanodeClient) GetFlight(ctx context.Context, in *FlightRequest, opts ...grpc.CallOption) (*FlightResponse, error) {
+func (c *dataNodeClient) GetSeat(ctx context.Context, in *SeatQuery, opts ...grpc.CallOption) (*SeatResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(FlightResponse)
-	err := c.cc.Invoke(ctx, Datanode_GetFlight_FullMethodName, in, out, cOpts...)
+	out := new(SeatResponse)
+	err := c.cc.Invoke(ctx, DataNode_GetSeat_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *datanodeClient) GossipSync(ctx context.Context, in *GossipMessage, opts ...grpc.CallOption) (*Ack, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(Ack)
-	err := c.cc.Invoke(ctx, Datanode_GossipSync_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-// DatanodeServer is the server API for Datanode service.
-// All implementations must embed UnimplementedDatanodeServer
+// DataNodeServer is the server API for DataNode service.
+// All implementations must embed UnimplementedDataNodeServer
 // for forward compatibility.
-type DatanodeServer interface {
-	// Aplicar una actualización (del Broker)
-	ApplyUpdate(context.Context, *FlightUpdate) (*Ack, error)
-	// Obtener estado actual de un vuelo
-	GetFlight(context.Context, *FlightRequest) (*FlightResponse, error)
-	// Sincronización entre Datanodes
-	GossipSync(context.Context, *GossipMessage) (*Ack, error)
-	mustEmbedUnimplementedDatanodeServer()
+type DataNodeServer interface {
+	StoreSeat(context.Context, *SeatRequest) (*SeatResponse, error)
+	GetSeat(context.Context, *SeatQuery) (*SeatResponse, error)
+	mustEmbedUnimplementedDataNodeServer()
 }
 
-// UnimplementedDatanodeServer must be embedded to have
+// UnimplementedDataNodeServer must be embedded to have
 // forward compatible implementations.
 //
 // NOTE: this should be embedded by value instead of pointer to avoid a nil
 // pointer dereference when methods are called.
-type UnimplementedDatanodeServer struct{}
+type UnimplementedDataNodeServer struct{}
 
-func (UnimplementedDatanodeServer) ApplyUpdate(context.Context, *FlightUpdate) (*Ack, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ApplyUpdate not implemented")
+func (UnimplementedDataNodeServer) StoreSeat(context.Context, *SeatRequest) (*SeatResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method StoreSeat not implemented")
 }
-func (UnimplementedDatanodeServer) GetFlight(context.Context, *FlightRequest) (*FlightResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetFlight not implemented")
+func (UnimplementedDataNodeServer) GetSeat(context.Context, *SeatQuery) (*SeatResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetSeat not implemented")
 }
-func (UnimplementedDatanodeServer) GossipSync(context.Context, *GossipMessage) (*Ack, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GossipSync not implemented")
-}
-func (UnimplementedDatanodeServer) mustEmbedUnimplementedDatanodeServer() {}
-func (UnimplementedDatanodeServer) testEmbeddedByValue()                  {}
+func (UnimplementedDataNodeServer) mustEmbedUnimplementedDataNodeServer() {}
+func (UnimplementedDataNodeServer) testEmbeddedByValue()                  {}
 
-// UnsafeDatanodeServer may be embedded to opt out of forward compatibility for this service.
-// Use of this interface is not recommended, as added methods to DatanodeServer will
+// UnsafeDataNodeServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to DataNodeServer will
 // result in compilation errors.
-type UnsafeDatanodeServer interface {
-	mustEmbedUnimplementedDatanodeServer()
+type UnsafeDataNodeServer interface {
+	mustEmbedUnimplementedDataNodeServer()
 }
 
-func RegisterDatanodeServer(s grpc.ServiceRegistrar, srv DatanodeServer) {
-	// If the following call pancis, it indicates UnimplementedDatanodeServer was
+func RegisterDataNodeServer(s grpc.ServiceRegistrar, srv DataNodeServer) {
+	// If the following call pancis, it indicates UnimplementedDataNodeServer was
 	// embedded by pointer and is nil.  This will cause panics if an
 	// unimplemented method is ever invoked, so we test this at initialization
 	// time to prevent it from happening at runtime later due to I/O.
 	if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
 		t.testEmbeddedByValue()
 	}
-	s.RegisterService(&Datanode_ServiceDesc, srv)
+	s.RegisterService(&DataNode_ServiceDesc, srv)
 }
 
-func _Datanode_ApplyUpdate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(FlightUpdate)
+func _DataNode_StoreSeat_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SeatRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(DatanodeServer).ApplyUpdate(ctx, in)
+		return srv.(DataNodeServer).StoreSeat(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: Datanode_ApplyUpdate_FullMethodName,
+		FullMethod: DataNode_StoreSeat_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(DatanodeServer).ApplyUpdate(ctx, req.(*FlightUpdate))
+		return srv.(DataNodeServer).StoreSeat(ctx, req.(*SeatRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Datanode_GetFlight_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(FlightRequest)
+func _DataNode_GetSeat_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SeatQuery)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(DatanodeServer).GetFlight(ctx, in)
+		return srv.(DataNodeServer).GetSeat(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: Datanode_GetFlight_FullMethodName,
+		FullMethod: DataNode_GetSeat_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(DatanodeServer).GetFlight(ctx, req.(*FlightRequest))
+		return srv.(DataNodeServer).GetSeat(ctx, req.(*SeatQuery))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Datanode_GossipSync_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GossipMessage)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(DatanodeServer).GossipSync(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: Datanode_GossipSync_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(DatanodeServer).GossipSync(ctx, req.(*GossipMessage))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-// Datanode_ServiceDesc is the grpc.ServiceDesc for Datanode service.
+// DataNode_ServiceDesc is the grpc.ServiceDesc for DataNode service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
-var Datanode_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "datanode.Datanode",
-	HandlerType: (*DatanodeServer)(nil),
+var DataNode_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "datanode.DataNode",
+	HandlerType: (*DataNodeServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
-			MethodName: "ApplyUpdate",
-			Handler:    _Datanode_ApplyUpdate_Handler,
+			MethodName: "StoreSeat",
+			Handler:    _DataNode_StoreSeat_Handler,
 		},
 		{
-			MethodName: "GetFlight",
-			Handler:    _Datanode_GetFlight_Handler,
-		},
-		{
-			MethodName: "GossipSync",
-			Handler:    _Datanode_GossipSync_Handler,
+			MethodName: "GetSeat",
+			Handler:    _DataNode_GetSeat_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -4,7 +4,7 @@
 // 	protoc        v3.21.12
 // source: datanode.proto
 
-package proto
+package dnpb
 
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
@@ -21,30 +21,29 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type Flight struct {
+type SeatRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Status        string                 `protobuf:"bytes,2,opt,name=status,proto3" json:"status,omitempty"`
-	Gate          string                 `protobuf:"bytes,3,opt,name=gate,proto3" json:"gate,omitempty"`
-	VectorClock   map[string]uint64      `protobuf:"bytes,4,rep,name=vector_clock,json=vectorClock,proto3" json:"vector_clock,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
+	ClientId      string                 `protobuf:"bytes,1,opt,name=client_id,json=clientId,proto3" json:"client_id,omitempty"`
+	FlightId      string                 `protobuf:"bytes,2,opt,name=flight_id,json=flightId,proto3" json:"flight_id,omitempty"`
+	Seat          string                 `protobuf:"bytes,3,opt,name=seat,proto3" json:"seat,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *Flight) Reset() {
-	*x = Flight{}
+func (x *SeatRequest) Reset() {
+	*x = SeatRequest{}
 	mi := &file_datanode_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *Flight) String() string {
+func (x *SeatRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*Flight) ProtoMessage() {}
+func (*SeatRequest) ProtoMessage() {}
 
-func (x *Flight) ProtoReflect() protoreflect.Message {
+func (x *SeatRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_datanode_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -56,262 +55,54 @@ func (x *Flight) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use Flight.ProtoReflect.Descriptor instead.
-func (*Flight) Descriptor() ([]byte, []int) {
+// Deprecated: Use SeatRequest.ProtoReflect.Descriptor instead.
+func (*SeatRequest) Descriptor() ([]byte, []int) {
 	return file_datanode_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *Flight) GetId() string {
+func (x *SeatRequest) GetClientId() string {
 	if x != nil {
-		return x.Id
+		return x.ClientId
 	}
 	return ""
 }
 
-func (x *Flight) GetStatus() string {
-	if x != nil {
-		return x.Status
-	}
-	return ""
-}
-
-func (x *Flight) GetGate() string {
-	if x != nil {
-		return x.Gate
-	}
-	return ""
-}
-
-func (x *Flight) GetVectorClock() map[string]uint64 {
-	if x != nil {
-		return x.VectorClock
-	}
-	return nil
-}
-
-type FlightUpdate struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Flight        *Flight                `protobuf:"bytes,1,opt,name=flight,proto3" json:"flight,omitempty"`
-	Source        string                 `protobuf:"bytes,2,opt,name=source,proto3" json:"source,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *FlightUpdate) Reset() {
-	*x = FlightUpdate{}
-	mi := &file_datanode_proto_msgTypes[1]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *FlightUpdate) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*FlightUpdate) ProtoMessage() {}
-
-func (x *FlightUpdate) ProtoReflect() protoreflect.Message {
-	mi := &file_datanode_proto_msgTypes[1]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use FlightUpdate.ProtoReflect.Descriptor instead.
-func (*FlightUpdate) Descriptor() ([]byte, []int) {
-	return file_datanode_proto_rawDescGZIP(), []int{1}
-}
-
-func (x *FlightUpdate) GetFlight() *Flight {
-	if x != nil {
-		return x.Flight
-	}
-	return nil
-}
-
-func (x *FlightUpdate) GetSource() string {
-	if x != nil {
-		return x.Source
-	}
-	return ""
-}
-
-type FlightRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	FlightId      string                 `protobuf:"bytes,1,opt,name=flight_id,json=flightId,proto3" json:"flight_id,omitempty"`
-	KnownVersion  map[string]uint64      `protobuf:"bytes,2,rep,name=known_version,json=knownVersion,proto3" json:"known_version,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"` // para monotonic reads
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *FlightRequest) Reset() {
-	*x = FlightRequest{}
-	mi := &file_datanode_proto_msgTypes[2]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *FlightRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*FlightRequest) ProtoMessage() {}
-
-func (x *FlightRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_datanode_proto_msgTypes[2]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use FlightRequest.ProtoReflect.Descriptor instead.
-func (*FlightRequest) Descriptor() ([]byte, []int) {
-	return file_datanode_proto_rawDescGZIP(), []int{2}
-}
-
-func (x *FlightRequest) GetFlightId() string {
+func (x *SeatRequest) GetFlightId() string {
 	if x != nil {
 		return x.FlightId
 	}
 	return ""
 }
 
-func (x *FlightRequest) GetKnownVersion() map[string]uint64 {
+func (x *SeatRequest) GetSeat() string {
 	if x != nil {
-		return x.KnownVersion
-	}
-	return nil
-}
-
-type FlightResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Flight        *Flight                `protobuf:"bytes,1,opt,name=flight,proto3" json:"flight,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *FlightResponse) Reset() {
-	*x = FlightResponse{}
-	mi := &file_datanode_proto_msgTypes[3]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *FlightResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*FlightResponse) ProtoMessage() {}
-
-func (x *FlightResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_datanode_proto_msgTypes[3]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use FlightResponse.ProtoReflect.Descriptor instead.
-func (*FlightResponse) Descriptor() ([]byte, []int) {
-	return file_datanode_proto_rawDescGZIP(), []int{3}
-}
-
-func (x *FlightResponse) GetFlight() *Flight {
-	if x != nil {
-		return x.Flight
-	}
-	return nil
-}
-
-type GossipMessage struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Flights       []*Flight              `protobuf:"bytes,1,rep,name=flights,proto3" json:"flights,omitempty"`
-	Sender        string                 `protobuf:"bytes,2,opt,name=sender,proto3" json:"sender,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GossipMessage) Reset() {
-	*x = GossipMessage{}
-	mi := &file_datanode_proto_msgTypes[4]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GossipMessage) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GossipMessage) ProtoMessage() {}
-
-func (x *GossipMessage) ProtoReflect() protoreflect.Message {
-	mi := &file_datanode_proto_msgTypes[4]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GossipMessage.ProtoReflect.Descriptor instead.
-func (*GossipMessage) Descriptor() ([]byte, []int) {
-	return file_datanode_proto_rawDescGZIP(), []int{4}
-}
-
-func (x *GossipMessage) GetFlights() []*Flight {
-	if x != nil {
-		return x.Flights
-	}
-	return nil
-}
-
-func (x *GossipMessage) GetSender() string {
-	if x != nil {
-		return x.Sender
+		return x.Seat
 	}
 	return ""
 }
 
-type Ack struct {
+type SeatQuery struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Ok            bool                   `protobuf:"varint,1,opt,name=ok,proto3" json:"ok,omitempty"`
-	Message       string                 `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	FlightId      string                 `protobuf:"bytes,1,opt,name=flight_id,json=flightId,proto3" json:"flight_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *Ack) Reset() {
-	*x = Ack{}
-	mi := &file_datanode_proto_msgTypes[5]
+func (x *SeatQuery) Reset() {
+	*x = SeatQuery{}
+	mi := &file_datanode_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *Ack) String() string {
+func (x *SeatQuery) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*Ack) ProtoMessage() {}
+func (*SeatQuery) ProtoMessage() {}
 
-func (x *Ack) ProtoReflect() protoreflect.Message {
-	mi := &file_datanode_proto_msgTypes[5]
+func (x *SeatQuery) ProtoReflect() protoreflect.Message {
+	mi := &file_datanode_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -322,19 +113,72 @@ func (x *Ack) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use Ack.ProtoReflect.Descriptor instead.
-func (*Ack) Descriptor() ([]byte, []int) {
-	return file_datanode_proto_rawDescGZIP(), []int{5}
+// Deprecated: Use SeatQuery.ProtoReflect.Descriptor instead.
+func (*SeatQuery) Descriptor() ([]byte, []int) {
+	return file_datanode_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *Ack) GetOk() bool {
+func (x *SeatQuery) GetFlightId() string {
+	if x != nil {
+		return x.FlightId
+	}
+	return ""
+}
+
+type SeatResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ok            bool                   `protobuf:"varint,1,opt,name=ok,proto3" json:"ok,omitempty"`
+	Seat          string                 `protobuf:"bytes,2,opt,name=seat,proto3" json:"seat,omitempty"`
+	Message       string                 `protobuf:"bytes,3,opt,name=message,proto3" json:"message,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SeatResponse) Reset() {
+	*x = SeatResponse{}
+	mi := &file_datanode_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SeatResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SeatResponse) ProtoMessage() {}
+
+func (x *SeatResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_datanode_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SeatResponse.ProtoReflect.Descriptor instead.
+func (*SeatResponse) Descriptor() ([]byte, []int) {
+	return file_datanode_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *SeatResponse) GetOk() bool {
 	if x != nil {
 		return x.Ok
 	}
 	return false
 }
 
-func (x *Ack) GetMessage() string {
+func (x *SeatResponse) GetSeat() string {
+	if x != nil {
+		return x.Seat
+	}
+	return ""
+}
+
+func (x *SeatResponse) GetMessage() string {
 	if x != nil {
 		return x.Message
 	}
@@ -345,37 +189,20 @@ var File_datanode_proto protoreflect.FileDescriptor
 
 const file_datanode_proto_rawDesc = "" +
 	"\n" +
-	"\x0edatanode.proto\x12\bdatanode\"\xca\x01\n" +
-	"\x06Flight\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
-	"\x06status\x18\x02 \x01(\tR\x06status\x12\x12\n" +
-	"\x04gate\x18\x03 \x01(\tR\x04gate\x12D\n" +
-	"\fvector_clock\x18\x04 \x03(\v2!.datanode.Flight.VectorClockEntryR\vvectorClock\x1a>\n" +
-	"\x10VectorClockEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x04R\x05value:\x028\x01\"P\n" +
-	"\fFlightUpdate\x12(\n" +
-	"\x06flight\x18\x01 \x01(\v2\x10.datanode.FlightR\x06flight\x12\x16\n" +
-	"\x06source\x18\x02 \x01(\tR\x06source\"\xbd\x01\n" +
-	"\rFlightRequest\x12\x1b\n" +
-	"\tflight_id\x18\x01 \x01(\tR\bflightId\x12N\n" +
-	"\rknown_version\x18\x02 \x03(\v2).datanode.FlightRequest.KnownVersionEntryR\fknownVersion\x1a?\n" +
-	"\x11KnownVersionEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x04R\x05value:\x028\x01\":\n" +
-	"\x0eFlightResponse\x12(\n" +
-	"\x06flight\x18\x01 \x01(\v2\x10.datanode.FlightR\x06flight\"S\n" +
-	"\rGossipMessage\x12*\n" +
-	"\aflights\x18\x01 \x03(\v2\x10.datanode.FlightR\aflights\x12\x16\n" +
-	"\x06sender\x18\x02 \x01(\tR\x06sender\"/\n" +
-	"\x03Ack\x12\x0e\n" +
-	"\x02ok\x18\x01 \x01(\bR\x02ok\x12\x18\n" +
-	"\amessage\x18\x02 \x01(\tR\amessage2\xb6\x01\n" +
-	"\bDatanode\x124\n" +
-	"\vApplyUpdate\x12\x16.datanode.FlightUpdate\x1a\r.datanode.Ack\x12>\n" +
-	"\tGetFlight\x12\x17.datanode.FlightRequest\x1a\x18.datanode.FlightResponse\x124\n" +
-	"\n" +
-	"GossipSync\x12\x17.datanode.GossipMessage\x1a\r.datanode.AckB\x13Z\x11grpc-server/protob\x06proto3"
+	"\x0edatanode.proto\x12\bdatanode\"[\n" +
+	"\vSeatRequest\x12\x1b\n" +
+	"\tclient_id\x18\x01 \x01(\tR\bclientId\x12\x1b\n" +
+	"\tflight_id\x18\x02 \x01(\tR\bflightId\x12\x12\n" +
+	"\x04seat\x18\x03 \x01(\tR\x04seat\"(\n" +
+	"\tSeatQuery\x12\x1b\n" +
+	"\tflight_id\x18\x01 \x01(\tR\bflightId\"L\n" +
+	"\fSeatResponse\x12\x0e\n" +
+	"\x02ok\x18\x01 \x01(\bR\x02ok\x12\x12\n" +
+	"\x04seat\x18\x02 \x01(\tR\x04seat\x12\x18\n" +
+	"\amessage\x18\x03 \x01(\tR\amessage2~\n" +
+	"\bDataNode\x12:\n" +
+	"\tStoreSeat\x12\x15.datanode.SeatRequest\x1a\x16.datanode.SeatResponse\x126\n" +
+	"\aGetSeat\x12\x13.datanode.SeatQuery\x1a\x16.datanode.SeatResponseB'Z%datanode/proto/grpc-server/proto;dnpbb\x06proto3"
 
 var (
 	file_datanode_proto_rawDescOnce sync.Once
@@ -389,34 +216,22 @@ func file_datanode_proto_rawDescGZIP() []byte {
 	return file_datanode_proto_rawDescData
 }
 
-var file_datanode_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_datanode_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
 var file_datanode_proto_goTypes = []any{
-	(*Flight)(nil),         // 0: datanode.Flight
-	(*FlightUpdate)(nil),   // 1: datanode.FlightUpdate
-	(*FlightRequest)(nil),  // 2: datanode.FlightRequest
-	(*FlightResponse)(nil), // 3: datanode.FlightResponse
-	(*GossipMessage)(nil),  // 4: datanode.GossipMessage
-	(*Ack)(nil),            // 5: datanode.Ack
-	nil,                    // 6: datanode.Flight.VectorClockEntry
-	nil,                    // 7: datanode.FlightRequest.KnownVersionEntry
+	(*SeatRequest)(nil),  // 0: datanode.SeatRequest
+	(*SeatQuery)(nil),    // 1: datanode.SeatQuery
+	(*SeatResponse)(nil), // 2: datanode.SeatResponse
 }
 var file_datanode_proto_depIdxs = []int32{
-	6, // 0: datanode.Flight.vector_clock:type_name -> datanode.Flight.VectorClockEntry
-	0, // 1: datanode.FlightUpdate.flight:type_name -> datanode.Flight
-	7, // 2: datanode.FlightRequest.known_version:type_name -> datanode.FlightRequest.KnownVersionEntry
-	0, // 3: datanode.FlightResponse.flight:type_name -> datanode.Flight
-	0, // 4: datanode.GossipMessage.flights:type_name -> datanode.Flight
-	1, // 5: datanode.Datanode.ApplyUpdate:input_type -> datanode.FlightUpdate
-	2, // 6: datanode.Datanode.GetFlight:input_type -> datanode.FlightRequest
-	4, // 7: datanode.Datanode.GossipSync:input_type -> datanode.GossipMessage
-	5, // 8: datanode.Datanode.ApplyUpdate:output_type -> datanode.Ack
-	3, // 9: datanode.Datanode.GetFlight:output_type -> datanode.FlightResponse
-	5, // 10: datanode.Datanode.GossipSync:output_type -> datanode.Ack
-	8, // [8:11] is the sub-list for method output_type
-	5, // [5:8] is the sub-list for method input_type
-	5, // [5:5] is the sub-list for extension type_name
-	5, // [5:5] is the sub-list for extension extendee
-	0, // [0:5] is the sub-list for field type_name
+	0, // 0: datanode.DataNode.StoreSeat:input_type -> datanode.SeatRequest
+	1, // 1: datanode.DataNode.GetSeat:input_type -> datanode.SeatQuery
+	2, // 2: datanode.DataNode.StoreSeat:output_type -> datanode.SeatResponse
+	2, // 3: datanode.DataNode.GetSeat:output_type -> datanode.SeatResponse
+	2, // [2:4] is the sub-list for method output_type
+	0, // [0:2] is the sub-list for method input_type
+	0, // [0:0] is the sub-list for extension type_name
+	0, // [0:0] is the sub-list for extension extendee
+	0, // [0:0] is the sub-list for field type_name
 }
 
 func init() { file_datanode_proto_init() }
@@ -430,7 +245,7 @@ func file_datanode_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_datanode_proto_rawDesc), len(file_datanode_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   8,
+			NumMessages:   3,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

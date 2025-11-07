@@ -19,7 +19,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	ClientRYW_DoCheckIn_FullMethodName = "/client_ryw.ClientRYW/DoCheckIn"
+	ClientRYW_DoCheckIn_FullMethodName       = "/client_ryw.ClientRYW/DoCheckIn"
+	ClientRYW_GetBoardingPass_FullMethodName = "/client_ryw.ClientRYW/GetBoardingPass"
 )
 
 // ClientRYWClient is the client API for ClientRYW service.
@@ -28,6 +29,7 @@ const (
 type ClientRYWClient interface {
 	// Simula una operación de check-in
 	DoCheckIn(ctx context.Context, in *CheckInRequest, opts ...grpc.CallOption) (*CheckInResponse, error)
+	GetBoardingPass(ctx context.Context, in *BoardingPassRequest, opts ...grpc.CallOption) (*BoardingPassResponse, error)
 }
 
 type clientRYWClient struct {
@@ -48,12 +50,23 @@ func (c *clientRYWClient) DoCheckIn(ctx context.Context, in *CheckInRequest, opt
 	return out, nil
 }
 
+func (c *clientRYWClient) GetBoardingPass(ctx context.Context, in *BoardingPassRequest, opts ...grpc.CallOption) (*BoardingPassResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BoardingPassResponse)
+	err := c.cc.Invoke(ctx, ClientRYW_GetBoardingPass_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ClientRYWServer is the server API for ClientRYW service.
 // All implementations must embed UnimplementedClientRYWServer
 // for forward compatibility.
 type ClientRYWServer interface {
 	// Simula una operación de check-in
 	DoCheckIn(context.Context, *CheckInRequest) (*CheckInResponse, error)
+	GetBoardingPass(context.Context, *BoardingPassRequest) (*BoardingPassResponse, error)
 	mustEmbedUnimplementedClientRYWServer()
 }
 
@@ -66,6 +79,9 @@ type UnimplementedClientRYWServer struct{}
 
 func (UnimplementedClientRYWServer) DoCheckIn(context.Context, *CheckInRequest) (*CheckInResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DoCheckIn not implemented")
+}
+func (UnimplementedClientRYWServer) GetBoardingPass(context.Context, *BoardingPassRequest) (*BoardingPassResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetBoardingPass not implemented")
 }
 func (UnimplementedClientRYWServer) mustEmbedUnimplementedClientRYWServer() {}
 func (UnimplementedClientRYWServer) testEmbeddedByValue()                   {}
@@ -106,6 +122,24 @@ func _ClientRYW_DoCheckIn_Handler(srv interface{}, ctx context.Context, dec func
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ClientRYW_GetBoardingPass_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BoardingPassRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ClientRYWServer).GetBoardingPass(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ClientRYW_GetBoardingPass_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ClientRYWServer).GetBoardingPass(ctx, req.(*BoardingPassRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // ClientRYW_ServiceDesc is the grpc.ServiceDesc for ClientRYW service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -116,6 +150,10 @@ var ClientRYW_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DoCheckIn",
 			Handler:    _ClientRYW_DoCheckIn_Handler,
+		},
+		{
+			MethodName: "GetBoardingPass",
+			Handler:    _ClientRYW_GetBoardingPass_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

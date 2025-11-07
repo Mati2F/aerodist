@@ -1,43 +1,33 @@
 syntax = "proto3";
 
 package coordinator;
-option go_package = "grpc-server/proto";
 
-// ==========================
-// Mensajes cliente-coordinador
-// ==========================
+option go_package = "coordinator/proto/grpc-server/proto;coordpb";
 
-message ClientWriteRequest {
+message CheckInRequest {
   string client_id = 1;
-  string request_id = 2;
-  string flight_id = 3;
-  string seat = 4;
+  string flight_id = 2;
+  string seat = 3;
 }
 
-message ClientWriteResponse {
+message CheckInResponse {
   bool ok = 1;
-  string message = 2;
+  string confirmed_seat = 2;
+  string message = 3;
 }
 
-message ClientReadRequest {
+message BoardingPassRequest {
   string client_id = 1;
   string flight_id = 2;
 }
 
-message ClientReadResponse {
+message BoardingPassResponse {
   bool ok = 1;
   string seat = 2;
   string message = 3;
 }
 
-// ====================
-// Servicio Coordinador
-// ====================
-
 service Coordinator {
-  // Escritura del cliente RYW (check-in)
-  rpc ClientWrite(ClientWriteRequest) returns (ClientWriteResponse);
-
-  // Lectura posterior para validar Read Your Writes
-  rpc ClientRead(ClientReadRequest) returns (ClientReadResponse);
+  rpc DoCheckIn(CheckInRequest) returns (CheckInResponse);
+  rpc GetBoardingPass(BoardingPassRequest) returns (BoardingPassResponse);
 }

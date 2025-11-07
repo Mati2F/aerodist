@@ -4,7 +4,7 @@
 // - protoc             v3.21.12
 // source: consensus.proto
 
-package proto
+package conspb
 
 import (
 	context "context"
@@ -19,183 +19,101 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	ConsensusNode_Propose_FullMethodName       = "/consensus.ConsensusNode/Propose"
-	ConsensusNode_AppendEntries_FullMethodName = "/consensus.ConsensusNode/AppendEntries"
-	ConsensusNode_RequestVote_FullMethodName   = "/consensus.ConsensusNode/RequestVote"
+	Consensus_Propose_FullMethodName = "/consensus.Consensus/Propose"
 )
 
-// ConsensusNodeClient is the client API for ConsensusNode service.
+// ConsensusClient is the client API for Consensus service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
-type ConsensusNodeClient interface {
-	// Propuesta de decisión (desde Broker)
+type ConsensusClient interface {
 	Propose(ctx context.Context, in *ConsensusProposal, opts ...grpc.CallOption) (*ConsensusResult, error)
-	// Replicación de logs
-	AppendEntries(ctx context.Context, in *AppendEntriesRequest, opts ...grpc.CallOption) (*AppendEntriesResponse, error)
-	// Elección de líder
-	RequestVote(ctx context.Context, in *RequestVoteRequest, opts ...grpc.CallOption) (*RequestVoteResponse, error)
 }
 
-type consensusNodeClient struct {
+type consensusClient struct {
 	cc grpc.ClientConnInterface
 }
 
-func NewConsensusNodeClient(cc grpc.ClientConnInterface) ConsensusNodeClient {
-	return &consensusNodeClient{cc}
+func NewConsensusClient(cc grpc.ClientConnInterface) ConsensusClient {
+	return &consensusClient{cc}
 }
 
-func (c *consensusNodeClient) Propose(ctx context.Context, in *ConsensusProposal, opts ...grpc.CallOption) (*ConsensusResult, error) {
+func (c *consensusClient) Propose(ctx context.Context, in *ConsensusProposal, opts ...grpc.CallOption) (*ConsensusResult, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ConsensusResult)
-	err := c.cc.Invoke(ctx, ConsensusNode_Propose_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, Consensus_Propose_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *consensusNodeClient) AppendEntries(ctx context.Context, in *AppendEntriesRequest, opts ...grpc.CallOption) (*AppendEntriesResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AppendEntriesResponse)
-	err := c.cc.Invoke(ctx, ConsensusNode_AppendEntries_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *consensusNodeClient) RequestVote(ctx context.Context, in *RequestVoteRequest, opts ...grpc.CallOption) (*RequestVoteResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RequestVoteResponse)
-	err := c.cc.Invoke(ctx, ConsensusNode_RequestVote_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-// ConsensusNodeServer is the server API for ConsensusNode service.
-// All implementations must embed UnimplementedConsensusNodeServer
+// ConsensusServer is the server API for Consensus service.
+// All implementations must embed UnimplementedConsensusServer
 // for forward compatibility.
-type ConsensusNodeServer interface {
-	// Propuesta de decisión (desde Broker)
+type ConsensusServer interface {
 	Propose(context.Context, *ConsensusProposal) (*ConsensusResult, error)
-	// Replicación de logs
-	AppendEntries(context.Context, *AppendEntriesRequest) (*AppendEntriesResponse, error)
-	// Elección de líder
-	RequestVote(context.Context, *RequestVoteRequest) (*RequestVoteResponse, error)
-	mustEmbedUnimplementedConsensusNodeServer()
+	mustEmbedUnimplementedConsensusServer()
 }
 
-// UnimplementedConsensusNodeServer must be embedded to have
+// UnimplementedConsensusServer must be embedded to have
 // forward compatible implementations.
 //
 // NOTE: this should be embedded by value instead of pointer to avoid a nil
 // pointer dereference when methods are called.
-type UnimplementedConsensusNodeServer struct{}
+type UnimplementedConsensusServer struct{}
 
-func (UnimplementedConsensusNodeServer) Propose(context.Context, *ConsensusProposal) (*ConsensusResult, error) {
+func (UnimplementedConsensusServer) Propose(context.Context, *ConsensusProposal) (*ConsensusResult, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Propose not implemented")
 }
-func (UnimplementedConsensusNodeServer) AppendEntries(context.Context, *AppendEntriesRequest) (*AppendEntriesResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method AppendEntries not implemented")
-}
-func (UnimplementedConsensusNodeServer) RequestVote(context.Context, *RequestVoteRequest) (*RequestVoteResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method RequestVote not implemented")
-}
-func (UnimplementedConsensusNodeServer) mustEmbedUnimplementedConsensusNodeServer() {}
-func (UnimplementedConsensusNodeServer) testEmbeddedByValue()                       {}
+func (UnimplementedConsensusServer) mustEmbedUnimplementedConsensusServer() {}
+func (UnimplementedConsensusServer) testEmbeddedByValue()                   {}
 
-// UnsafeConsensusNodeServer may be embedded to opt out of forward compatibility for this service.
-// Use of this interface is not recommended, as added methods to ConsensusNodeServer will
+// UnsafeConsensusServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to ConsensusServer will
 // result in compilation errors.
-type UnsafeConsensusNodeServer interface {
-	mustEmbedUnimplementedConsensusNodeServer()
+type UnsafeConsensusServer interface {
+	mustEmbedUnimplementedConsensusServer()
 }
 
-func RegisterConsensusNodeServer(s grpc.ServiceRegistrar, srv ConsensusNodeServer) {
-	// If the following call pancis, it indicates UnimplementedConsensusNodeServer was
+func RegisterConsensusServer(s grpc.ServiceRegistrar, srv ConsensusServer) {
+	// If the following call pancis, it indicates UnimplementedConsensusServer was
 	// embedded by pointer and is nil.  This will cause panics if an
 	// unimplemented method is ever invoked, so we test this at initialization
 	// time to prevent it from happening at runtime later due to I/O.
 	if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
 		t.testEmbeddedByValue()
 	}
-	s.RegisterService(&ConsensusNode_ServiceDesc, srv)
+	s.RegisterService(&Consensus_ServiceDesc, srv)
 }
 
-func _ConsensusNode_Propose_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Consensus_Propose_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ConsensusProposal)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(ConsensusNodeServer).Propose(ctx, in)
+		return srv.(ConsensusServer).Propose(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: ConsensusNode_Propose_FullMethodName,
+		FullMethod: Consensus_Propose_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ConsensusNodeServer).Propose(ctx, req.(*ConsensusProposal))
+		return srv.(ConsensusServer).Propose(ctx, req.(*ConsensusProposal))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _ConsensusNode_AppendEntries_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(AppendEntriesRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(ConsensusNodeServer).AppendEntries(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: ConsensusNode_AppendEntries_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ConsensusNodeServer).AppendEntries(ctx, req.(*AppendEntriesRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _ConsensusNode_RequestVote_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RequestVoteRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(ConsensusNodeServer).RequestVote(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: ConsensusNode_RequestVote_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ConsensusNodeServer).RequestVote(ctx, req.(*RequestVoteRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-// ConsensusNode_ServiceDesc is the grpc.ServiceDesc for ConsensusNode service.
+// Consensus_ServiceDesc is the grpc.ServiceDesc for Consensus service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
-var ConsensusNode_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "consensus.ConsensusNode",
-	HandlerType: (*ConsensusNodeServer)(nil),
+var Consensus_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "consensus.Consensus",
+	HandlerType: (*ConsensusServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
 			MethodName: "Propose",
-			Handler:    _ConsensusNode_Propose_Handler,
-		},
-		{
-			MethodName: "AppendEntries",
-			Handler:    _ConsensusNode_AppendEntries_Handler,
-		},
-		{
-			MethodName: "RequestVote",
-			Handler:    _ConsensusNode_RequestVote_Handler,
+			Handler:    _Consensus_Propose_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

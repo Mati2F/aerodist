@@ -2,55 +2,86 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"log"
 	"net"
 	"sync"
 
-	clientpb "aerodist/clientRYW/proto/grpc-server/proto"
+	conspb "aerodist/consensus/proto/grpc-server/proto"
 	coordpb "aerodist/coordinator/proto/grpc-server/proto"
+	dnpb "aerodist/datanode/proto/grpc-server/proto"
 
 	"google.golang.org/grpc"
 )
 
 type CoordinatorServer struct {
 	coordpb.UnimplementedCoordinatorServer
-	clientpb.UnimplementedClientRYWServer
-	sessions sync.Map
+	sessions sync.Map // clientID -> dataNodeAddr
 }
 
-func (c *CoordinatorServer) ClientWrite(ctx context.Context, req *coordpb.ClientWriteRequest) (*coordpb.ClientWriteResponse, error) {
-	log.Printf("[Coordinator] Cliente %s escribe vuelo %s asiento %s", req.ClientId, req.FlightId, req.Seat)
-	c.sessions.Store(req.ClientId, req.Seat)
-	return &coordpb.ClientWriteResponse{Ok: true, Message: "Escritura aceptada"}, nil
-}
+func (c *CoordinatorServer) DoCheckIn(ctx context.Context, req *coordpb.CheckInRequest) (*coordpb.CheckInResponse, error) {
+	log.Printf("[Coordinator] Check-in de %s (%s, asiento %s)", req.ClientId, req.FlightId, req.Seat)
 
-func (c *CoordinatorServer) ClientRead(ctx context.Context, req *coordpb.ClientReadRequest) (*coordpb.ClientReadResponse, error) {
-	log.Printf("[Coordinator] Cliente %s lee vuelo %s", req.ClientId, req.FlightId)
-	if seat, ok := c.sessions.Load(req.ClientId); ok {
-		return &coordpb.ClientReadResponse{Ok: true, Seat: seat.(string), Message: "Lectura consistente"}, nil
+	conn, err := grpc.Dial("127.0.0.1:50053", grpc.WithInsecure())
+	if err != nil {
+		return nil, fmt.Errorf("Error conectando a Consensus: %v", err)
 	}
-	return &coordpb.ClientReadResponse{Ok: false, Message: "Sin registro previo"}, nil
+	defer conn.Close()
+
+	consClient := conspb.NewConsensusClient(conn)
+	result, err := consClient.Propose(ctx, &conspb.ConsensusProposal{
+		ClientId: req.ClientId,
+		FlightId: req.FlightId,
+		Seat:     req.Seat,
+	})
+	if err != nil {
+		return nil, fmt.Errorf("Error en propuesta: %v", err)
+	}
+
+	if result.Ok {
+		c.sessions.Store(req.ClientId, "127.0.0.1:50054") // afinidad P1→DN1
+		log.Printf("[Coordinator] Afinidad registrada: %s → %s", req.ClientId, "127.0.0.1:50054")
+		return &coordpb.CheckInResponse{
+			Ok:            true,
+			ConfirmedSeat: req.Seat,
+			Message:       "Check-in confirmado",
+		}, nil
+	}
+
+	return &coordpb.CheckInResponse{Ok: false, Message: "Error en replicación"}, nil
 }
 
-func (c *CoordinatorServer) DoCheckIn(ctx context.Context, req *clientpb.CheckInRequest) (*clientpb.CheckInResponse, error) {
-	log.Printf("[Coordinator] Check-in de cliente %s vuelo %s asiento %s", req.ClientId, req.FlightId, req.Seat)
-	c.sessions.Store(req.ClientId, req.Seat)
-	return &clientpb.CheckInResponse{Ok: true, Message: "Check-in confirmado", ConfirmedSeat: req.Seat}, nil
+func (c *CoordinatorServer) GetBoardingPass(ctx context.Context, req *coordpb.BoardingPassRequest) (*coordpb.BoardingPassResponse, error) {
+	log.Printf("[Coordinator] GetBoardingPass de %s (%s)", req.ClientId, req.FlightId)
+
+	addr, ok := c.sessions.Load(req.ClientId)
+	if !ok {
+		return &coordpb.BoardingPassResponse{Ok: false, Message: "Cliente sin sesión"}, nil
+	}
+
+	conn, err := grpc.Dial(addr.(string), grpc.WithInsecure())
+	if err != nil {
+		return nil, fmt.Errorf("Error conectando al DataNode: %v", err)
+	}
+	defer conn.Close()
+
+	client := dnpb.NewDataNodeClient(conn)
+	resp, err := client.GetSeat(ctx, &dnpb.SeatQuery{FlightId: req.FlightId})
+	if err != nil {
+		return nil, fmt.Errorf("Error en lectura: %v", err)
+	}
+
+	return &coordpb.BoardingPassResponse{
+		Ok:      true,
+		Seat:    resp.Seat,
+		Message: "Read Your Writes garantizado",
+	}, nil
 }
 
 func main() {
-	lis, err := net.Listen("tcp", ":50052")
-	if err != nil {
-		log.Fatalf("Error al escuchar: %v", err)
-	}
-
+	lis, _ := net.Listen("tcp", ":50052")
 	s := grpc.NewServer()
-	server := &CoordinatorServer{}
-	coordpb.RegisterCoordinatorServer(s, server)
-	clientpb.RegisterClientRYWServer(s, server)
-
-	log.Println("Coordinator escuchando en :50052 (servicios: Coordinator + ClientRYW)")
-	if err := s.Serve(lis); err != nil {
-		log.Fatalf("Error al iniciar Coordinator: %v", err)
-	}
+	coordpb.RegisterCoordinatorServer(s, &CoordinatorServer{})
+	log.Println("[Coordinator] Escuchando en :50052")
+	s.Serve(lis)
 }

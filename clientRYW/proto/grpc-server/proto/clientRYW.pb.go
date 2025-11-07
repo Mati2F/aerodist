@@ -141,6 +141,126 @@ func (x *CheckInResponse) GetConfirmedSeat() string {
 	return ""
 }
 
+type BoardingPassRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ok            bool                   `protobuf:"varint,1,opt,name=ok,proto3" json:"ok,omitempty"`
+	Seat          string                 `protobuf:"bytes,2,opt,name=seat,proto3" json:"seat,omitempty"`
+	Message       string                 `protobuf:"bytes,3,opt,name=message,proto3" json:"message,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BoardingPassRequest) Reset() {
+	*x = BoardingPassRequest{}
+	mi := &file_clientRYW_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BoardingPassRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BoardingPassRequest) ProtoMessage() {}
+
+func (x *BoardingPassRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_clientRYW_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BoardingPassRequest.ProtoReflect.Descriptor instead.
+func (*BoardingPassRequest) Descriptor() ([]byte, []int) {
+	return file_clientRYW_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *BoardingPassRequest) GetOk() bool {
+	if x != nil {
+		return x.Ok
+	}
+	return false
+}
+
+func (x *BoardingPassRequest) GetSeat() string {
+	if x != nil {
+		return x.Seat
+	}
+	return ""
+}
+
+func (x *BoardingPassRequest) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+type BoardingPassResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ok            bool                   `protobuf:"varint,1,opt,name=ok,proto3" json:"ok,omitempty"`
+	Seat          string                 `protobuf:"bytes,2,opt,name=seat,proto3" json:"seat,omitempty"`
+	Message       string                 `protobuf:"bytes,3,opt,name=message,proto3" json:"message,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BoardingPassResponse) Reset() {
+	*x = BoardingPassResponse{}
+	mi := &file_clientRYW_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BoardingPassResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BoardingPassResponse) ProtoMessage() {}
+
+func (x *BoardingPassResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_clientRYW_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BoardingPassResponse.ProtoReflect.Descriptor instead.
+func (*BoardingPassResponse) Descriptor() ([]byte, []int) {
+	return file_clientRYW_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *BoardingPassResponse) GetOk() bool {
+	if x != nil {
+		return x.Ok
+	}
+	return false
+}
+
+func (x *BoardingPassResponse) GetSeat() string {
+	if x != nil {
+		return x.Seat
+	}
+	return ""
+}
+
+func (x *BoardingPassResponse) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
 var File_clientRYW_proto protoreflect.FileDescriptor
 
 const file_clientRYW_proto_rawDesc = "" +
@@ -154,9 +274,18 @@ const file_clientRYW_proto_rawDesc = "" +
 	"\x0fCheckInResponse\x12\x0e\n" +
 	"\x02ok\x18\x01 \x01(\bR\x02ok\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage\x12%\n" +
-	"\x0econfirmed_seat\x18\x03 \x01(\tR\rconfirmedSeat2Q\n" +
+	"\x0econfirmed_seat\x18\x03 \x01(\tR\rconfirmedSeat\"S\n" +
+	"\x13BoardingPassRequest\x12\x0e\n" +
+	"\x02ok\x18\x01 \x01(\bR\x02ok\x12\x12\n" +
+	"\x04seat\x18\x02 \x01(\tR\x04seat\x12\x18\n" +
+	"\amessage\x18\x03 \x01(\tR\amessage\"T\n" +
+	"\x14BoardingPassResponse\x12\x0e\n" +
+	"\x02ok\x18\x01 \x01(\bR\x02ok\x12\x12\n" +
+	"\x04seat\x18\x02 \x01(\tR\x04seat\x12\x18\n" +
+	"\amessage\x18\x03 \x01(\tR\amessage2\xa7\x01\n" +
 	"\tClientRYW\x12D\n" +
-	"\tDoCheckIn\x12\x1a.client_ryw.CheckInRequest\x1a\x1b.client_ryw.CheckInResponseB\x13Z\x11grpc-server/protob\x06proto3"
+	"\tDoCheckIn\x12\x1a.client_ryw.CheckInRequest\x1a\x1b.client_ryw.CheckInResponse\x12T\n" +
+	"\x0fGetBoardingPass\x12\x1f.client_ryw.BoardingPassRequest\x1a .client_ryw.BoardingPassResponseB\x13Z\x11grpc-server/protob\x06proto3"
 
 var (
 	file_clientRYW_proto_rawDescOnce sync.Once
@@ -170,16 +299,20 @@ func file_clientRYW_proto_rawDescGZIP() []byte {
 	return file_clientRYW_proto_rawDescData
 }
 
-var file_clientRYW_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_clientRYW_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_clientRYW_proto_goTypes = []any{
-	(*CheckInRequest)(nil),  // 0: client_ryw.CheckInRequest
-	(*CheckInResponse)(nil), // 1: client_ryw.CheckInResponse
+	(*CheckInRequest)(nil),       // 0: client_ryw.CheckInRequest
+	(*CheckInResponse)(nil),      // 1: client_ryw.CheckInResponse
+	(*BoardingPassRequest)(nil),  // 2: client_ryw.BoardingPassRequest
+	(*BoardingPassResponse)(nil), // 3: client_ryw.BoardingPassResponse
 }
 var file_clientRYW_proto_depIdxs = []int32{
 	0, // 0: client_ryw.ClientRYW.DoCheckIn:input_type -> client_ryw.CheckInRequest
-	1, // 1: client_ryw.ClientRYW.DoCheckIn:output_type -> client_ryw.CheckInResponse
-	1, // [1:2] is the sub-list for method output_type
-	0, // [0:1] is the sub-list for method input_type
+	2, // 1: client_ryw.ClientRYW.GetBoardingPass:input_type -> client_ryw.BoardingPassRequest
+	1, // 2: client_ryw.ClientRYW.DoCheckIn:output_type -> client_ryw.CheckInResponse
+	3, // 3: client_ryw.ClientRYW.GetBoardingPass:output_type -> client_ryw.BoardingPassResponse
+	2, // [2:4] is the sub-list for method output_type
+	0, // [0:2] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -196,7 +329,7 @@ func file_clientRYW_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_clientRYW_proto_rawDesc), len(file_clientRYW_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   2,
+			NumMessages:   4,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

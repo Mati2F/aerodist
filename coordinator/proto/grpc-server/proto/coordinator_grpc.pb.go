@@ -4,7 +4,7 @@
 // - protoc             v3.21.12
 // source: coordinator.proto
 
-package proto
+package coordpb
 
 import (
 	context "context"
@@ -19,18 +19,16 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	Coordinator_ClientWrite_FullMethodName = "/coordinator.Coordinator/ClientWrite"
-	Coordinator_ClientRead_FullMethodName  = "/coordinator.Coordinator/ClientRead"
+	Coordinator_DoCheckIn_FullMethodName       = "/coordinator.Coordinator/DoCheckIn"
+	Coordinator_GetBoardingPass_FullMethodName = "/coordinator.Coordinator/GetBoardingPass"
 )
 
 // CoordinatorClient is the client API for Coordinator service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type CoordinatorClient interface {
-	// Escritura del cliente RYW (check-in)
-	ClientWrite(ctx context.Context, in *ClientWriteRequest, opts ...grpc.CallOption) (*ClientWriteResponse, error)
-	// Lectura posterior para validar Read Your Writes
-	ClientRead(ctx context.Context, in *ClientReadRequest, opts ...grpc.CallOption) (*ClientReadResponse, error)
+	DoCheckIn(ctx context.Context, in *CheckInRequest, opts ...grpc.CallOption) (*CheckInResponse, error)
+	GetBoardingPass(ctx context.Context, in *BoardingPassRequest, opts ...grpc.CallOption) (*BoardingPassResponse, error)
 }
 
 type coordinatorClient struct {
@@ -41,20 +39,20 @@ func NewCoordinatorClient(cc grpc.ClientConnInterface) CoordinatorClient {
 	return &coordinatorClient{cc}
 }
 
-func (c *coordinatorClient) ClientWrite(ctx context.Context, in *ClientWriteRequest, opts ...grpc.CallOption) (*ClientWriteResponse, error) {
+func (c *coordinatorClient) DoCheckIn(ctx context.Context, in *CheckInRequest, opts ...grpc.CallOption) (*CheckInResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ClientWriteResponse)
-	err := c.cc.Invoke(ctx, Coordinator_ClientWrite_FullMethodName, in, out, cOpts...)
+	out := new(CheckInResponse)
+	err := c.cc.Invoke(ctx, Coordinator_DoCheckIn_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *coordinatorClient) ClientRead(ctx context.Context, in *ClientReadRequest, opts ...grpc.CallOption) (*ClientReadResponse, error) {
+func (c *coordinatorClient) GetBoardingPass(ctx context.Context, in *BoardingPassRequest, opts ...grpc.CallOption) (*BoardingPassResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ClientReadResponse)
-	err := c.cc.Invoke(ctx, Coordinator_ClientRead_FullMethodName, in, out, cOpts...)
+	out := new(BoardingPassResponse)
+	err := c.cc.Invoke(ctx, Coordinator_GetBoardingPass_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -65,10 +63,8 @@ func (c *coordinatorClient) ClientRead(ctx context.Context, in *ClientReadReques
 // All implementations must embed UnimplementedCoordinatorServer
 // for forward compatibility.
 type CoordinatorServer interface {
-	// Escritura del cliente RYW (check-in)
-	ClientWrite(context.Context, *ClientWriteRequest) (*ClientWriteResponse, error)
-	// Lectura posterior para validar Read Your Writes
-	ClientRead(context.Context, *ClientReadRequest) (*ClientReadResponse, error)
+	DoCheckIn(context.Context, *CheckInRequest) (*CheckInResponse, error)
+	GetBoardingPass(context.Context, *BoardingPassRequest) (*BoardingPassResponse, error)
 	mustEmbedUnimplementedCoordinatorServer()
 }
 
@@ -79,11 +75,11 @@ type CoordinatorServer interface {
 // pointer dereference when methods are called.
 type UnimplementedCoordinatorServer struct{}
 
-func (UnimplementedCoordinatorServer) ClientWrite(context.Context, *ClientWriteRequest) (*ClientWriteResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ClientWrite not implemented")
+func (UnimplementedCoordinatorServer) DoCheckIn(context.Context, *CheckInRequest) (*CheckInResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DoCheckIn not implemented")
 }
-func (UnimplementedCoordinatorServer) ClientRead(context.Context, *ClientReadRequest) (*ClientReadResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ClientRead not implemented")
+func (UnimplementedCoordinatorServer) GetBoardingPass(context.Context, *BoardingPassRequest) (*BoardingPassResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetBoardingPass not implemented")
 }
 func (UnimplementedCoordinatorServer) mustEmbedUnimplementedCoordinatorServer() {}
 func (UnimplementedCoordinatorServer) testEmbeddedByValue()                     {}
@@ -106,38 +102,38 @@ func RegisterCoordinatorServer(s grpc.ServiceRegistrar, srv CoordinatorServer) {
 	s.RegisterService(&Coordinator_ServiceDesc, srv)
 }
 
-func _Coordinator_ClientWrite_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ClientWriteRequest)
+func _Coordinator_DoCheckIn_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CheckInRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(CoordinatorServer).ClientWrite(ctx, in)
+		return srv.(CoordinatorServer).DoCheckIn(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: Coordinator_ClientWrite_FullMethodName,
+		FullMethod: Coordinator_DoCheckIn_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(CoordinatorServer).ClientWrite(ctx, req.(*ClientWriteRequest))
+		return srv.(CoordinatorServer).DoCheckIn(ctx, req.(*CheckInRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Coordinator_ClientRead_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ClientReadRequest)
+func _Coordinator_GetBoardingPass_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BoardingPassRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(CoordinatorServer).ClientRead(ctx, in)
+		return srv.(CoordinatorServer).GetBoardingPass(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: Coordinator_ClientRead_FullMethodName,
+		FullMethod: Coordinator_GetBoardingPass_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(CoordinatorServer).ClientRead(ctx, req.(*ClientReadRequest))
+		return srv.(CoordinatorServer).GetBoardingPass(ctx, req.(*BoardingPassRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -150,12 +146,12 @@ var Coordinator_ServiceDesc = grpc.ServiceDesc{
 	HandlerType: (*CoordinatorServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
-			MethodName: "ClientWrite",
-			Handler:    _Coordinator_ClientWrite_Handler,
+			MethodName: "DoCheckIn",
+			Handler:    _Coordinator_DoCheckIn_Handler,
 		},
 		{
-			MethodName: "ClientRead",
-			Handler:    _Coordinator_ClientRead_Handler,
+			MethodName: "GetBoardingPass",
+			Handler:    _Coordinator_GetBoardingPass_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

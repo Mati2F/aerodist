@@ -4,7 +4,7 @@
 // 	protoc        v3.21.12
 // source: coordinator.proto
 
-package proto
+package coordpb
 
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
@@ -21,30 +21,29 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type ClientWriteRequest struct {
+type CheckInRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ClientId      string                 `protobuf:"bytes,1,opt,name=client_id,json=clientId,proto3" json:"client_id,omitempty"`
-	RequestId     string                 `protobuf:"bytes,2,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
-	FlightId      string                 `protobuf:"bytes,3,opt,name=flight_id,json=flightId,proto3" json:"flight_id,omitempty"`
-	Seat          string                 `protobuf:"bytes,4,opt,name=seat,proto3" json:"seat,omitempty"`
+	FlightId      string                 `protobuf:"bytes,2,opt,name=flight_id,json=flightId,proto3" json:"flight_id,omitempty"`
+	Seat          string                 `protobuf:"bytes,3,opt,name=seat,proto3" json:"seat,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ClientWriteRequest) Reset() {
-	*x = ClientWriteRequest{}
+func (x *CheckInRequest) Reset() {
+	*x = CheckInRequest{}
 	mi := &file_coordinator_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *ClientWriteRequest) String() string {
+func (x *CheckInRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*ClientWriteRequest) ProtoMessage() {}
+func (*CheckInRequest) ProtoMessage() {}
 
-func (x *ClientWriteRequest) ProtoReflect() protoreflect.Message {
+func (x *CheckInRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_coordinator_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -56,61 +55,55 @@ func (x *ClientWriteRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use ClientWriteRequest.ProtoReflect.Descriptor instead.
-func (*ClientWriteRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use CheckInRequest.ProtoReflect.Descriptor instead.
+func (*CheckInRequest) Descriptor() ([]byte, []int) {
 	return file_coordinator_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *ClientWriteRequest) GetClientId() string {
+func (x *CheckInRequest) GetClientId() string {
 	if x != nil {
 		return x.ClientId
 	}
 	return ""
 }
 
-func (x *ClientWriteRequest) GetRequestId() string {
-	if x != nil {
-		return x.RequestId
-	}
-	return ""
-}
-
-func (x *ClientWriteRequest) GetFlightId() string {
+func (x *CheckInRequest) GetFlightId() string {
 	if x != nil {
 		return x.FlightId
 	}
 	return ""
 }
 
-func (x *ClientWriteRequest) GetSeat() string {
+func (x *CheckInRequest) GetSeat() string {
 	if x != nil {
 		return x.Seat
 	}
 	return ""
 }
 
-type ClientWriteResponse struct {
+type CheckInResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ok            bool                   `protobuf:"varint,1,opt,name=ok,proto3" json:"ok,omitempty"`
-	Message       string                 `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	ConfirmedSeat string                 `protobuf:"bytes,2,opt,name=confirmed_seat,json=confirmedSeat,proto3" json:"confirmed_seat,omitempty"`
+	Message       string                 `protobuf:"bytes,3,opt,name=message,proto3" json:"message,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ClientWriteResponse) Reset() {
-	*x = ClientWriteResponse{}
+func (x *CheckInResponse) Reset() {
+	*x = CheckInResponse{}
 	mi := &file_coordinator_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *ClientWriteResponse) String() string {
+func (x *CheckInResponse) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*ClientWriteResponse) ProtoMessage() {}
+func (*CheckInResponse) ProtoMessage() {}
 
-func (x *ClientWriteResponse) ProtoReflect() protoreflect.Message {
+func (x *CheckInResponse) ProtoReflect() protoreflect.Message {
 	mi := &file_coordinator_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -122,26 +115,33 @@ func (x *ClientWriteResponse) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use ClientWriteResponse.ProtoReflect.Descriptor instead.
-func (*ClientWriteResponse) Descriptor() ([]byte, []int) {
+// Deprecated: Use CheckInResponse.ProtoReflect.Descriptor instead.
+func (*CheckInResponse) Descriptor() ([]byte, []int) {
 	return file_coordinator_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *ClientWriteResponse) GetOk() bool {
+func (x *CheckInResponse) GetOk() bool {
 	if x != nil {
 		return x.Ok
 	}
 	return false
 }
 
-func (x *ClientWriteResponse) GetMessage() string {
+func (x *CheckInResponse) GetConfirmedSeat() string {
+	if x != nil {
+		return x.ConfirmedSeat
+	}
+	return ""
+}
+
+func (x *CheckInResponse) GetMessage() string {
 	if x != nil {
 		return x.Message
 	}
 	return ""
 }
 
-type ClientReadRequest struct {
+type BoardingPassRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ClientId      string                 `protobuf:"bytes,1,opt,name=client_id,json=clientId,proto3" json:"client_id,omitempty"`
 	FlightId      string                 `protobuf:"bytes,2,opt,name=flight_id,json=flightId,proto3" json:"flight_id,omitempty"`
@@ -149,20 +149,20 @@ type ClientReadRequest struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ClientReadRequest) Reset() {
-	*x = ClientReadRequest{}
+func (x *BoardingPassRequest) Reset() {
+	*x = BoardingPassRequest{}
 	mi := &file_coordinator_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *ClientReadRequest) String() string {
+func (x *BoardingPassRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*ClientReadRequest) ProtoMessage() {}
+func (*BoardingPassRequest) ProtoMessage() {}
 
-func (x *ClientReadRequest) ProtoReflect() protoreflect.Message {
+func (x *BoardingPassRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_coordinator_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -174,26 +174,26 @@ func (x *ClientReadRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use ClientReadRequest.ProtoReflect.Descriptor instead.
-func (*ClientReadRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use BoardingPassRequest.ProtoReflect.Descriptor instead.
+func (*BoardingPassRequest) Descriptor() ([]byte, []int) {
 	return file_coordinator_proto_rawDescGZIP(), []int{2}
 }
 
-func (x *ClientReadRequest) GetClientId() string {
+func (x *BoardingPassRequest) GetClientId() string {
 	if x != nil {
 		return x.ClientId
 	}
 	return ""
 }
 
-func (x *ClientReadRequest) GetFlightId() string {
+func (x *BoardingPassRequest) GetFlightId() string {
 	if x != nil {
 		return x.FlightId
 	}
 	return ""
 }
 
-type ClientReadResponse struct {
+type BoardingPassResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ok            bool                   `protobuf:"varint,1,opt,name=ok,proto3" json:"ok,omitempty"`
 	Seat          string                 `protobuf:"bytes,2,opt,name=seat,proto3" json:"seat,omitempty"`
@@ -202,20 +202,20 @@ type ClientReadResponse struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ClientReadResponse) Reset() {
-	*x = ClientReadResponse{}
+func (x *BoardingPassResponse) Reset() {
+	*x = BoardingPassResponse{}
 	mi := &file_coordinator_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *ClientReadResponse) String() string {
+func (x *BoardingPassResponse) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*ClientReadResponse) ProtoMessage() {}
+func (*BoardingPassResponse) ProtoMessage() {}
 
-func (x *ClientReadResponse) ProtoReflect() protoreflect.Message {
+func (x *BoardingPassResponse) ProtoReflect() protoreflect.Message {
 	mi := &file_coordinator_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -227,26 +227,26 @@ func (x *ClientReadResponse) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use ClientReadResponse.ProtoReflect.Descriptor instead.
-func (*ClientReadResponse) Descriptor() ([]byte, []int) {
+// Deprecated: Use BoardingPassResponse.ProtoReflect.Descriptor instead.
+func (*BoardingPassResponse) Descriptor() ([]byte, []int) {
 	return file_coordinator_proto_rawDescGZIP(), []int{3}
 }
 
-func (x *ClientReadResponse) GetOk() bool {
+func (x *BoardingPassResponse) GetOk() bool {
 	if x != nil {
 		return x.Ok
 	}
 	return false
 }
 
-func (x *ClientReadResponse) GetSeat() string {
+func (x *BoardingPassResponse) GetSeat() string {
 	if x != nil {
 		return x.Seat
 	}
 	return ""
 }
 
-func (x *ClientReadResponse) GetMessage() string {
+func (x *BoardingPassResponse) GetMessage() string {
 	if x != nil {
 		return x.Message
 	}
@@ -257,27 +257,25 @@ var File_coordinator_proto protoreflect.FileDescriptor
 
 const file_coordinator_proto_rawDesc = "" +
 	"\n" +
-	"\x11coordinator.proto\x12\vcoordinator\"\x81\x01\n" +
-	"\x12ClientWriteRequest\x12\x1b\n" +
-	"\tclient_id\x18\x01 \x01(\tR\bclientId\x12\x1d\n" +
-	"\n" +
-	"request_id\x18\x02 \x01(\tR\trequestId\x12\x1b\n" +
-	"\tflight_id\x18\x03 \x01(\tR\bflightId\x12\x12\n" +
-	"\x04seat\x18\x04 \x01(\tR\x04seat\"?\n" +
-	"\x13ClientWriteResponse\x12\x0e\n" +
-	"\x02ok\x18\x01 \x01(\bR\x02ok\x12\x18\n" +
-	"\amessage\x18\x02 \x01(\tR\amessage\"M\n" +
-	"\x11ClientReadRequest\x12\x1b\n" +
+	"\x11coordinator.proto\x12\vcoordinator\"^\n" +
+	"\x0eCheckInRequest\x12\x1b\n" +
 	"\tclient_id\x18\x01 \x01(\tR\bclientId\x12\x1b\n" +
-	"\tflight_id\x18\x02 \x01(\tR\bflightId\"R\n" +
-	"\x12ClientReadResponse\x12\x0e\n" +
+	"\tflight_id\x18\x02 \x01(\tR\bflightId\x12\x12\n" +
+	"\x04seat\x18\x03 \x01(\tR\x04seat\"b\n" +
+	"\x0fCheckInResponse\x12\x0e\n" +
+	"\x02ok\x18\x01 \x01(\bR\x02ok\x12%\n" +
+	"\x0econfirmed_seat\x18\x02 \x01(\tR\rconfirmedSeat\x12\x18\n" +
+	"\amessage\x18\x03 \x01(\tR\amessage\"O\n" +
+	"\x13BoardingPassRequest\x12\x1b\n" +
+	"\tclient_id\x18\x01 \x01(\tR\bclientId\x12\x1b\n" +
+	"\tflight_id\x18\x02 \x01(\tR\bflightId\"T\n" +
+	"\x14BoardingPassResponse\x12\x0e\n" +
 	"\x02ok\x18\x01 \x01(\bR\x02ok\x12\x12\n" +
 	"\x04seat\x18\x02 \x01(\tR\x04seat\x12\x18\n" +
-	"\amessage\x18\x03 \x01(\tR\amessage2\xae\x01\n" +
-	"\vCoordinator\x12P\n" +
-	"\vClientWrite\x12\x1f.coordinator.ClientWriteRequest\x1a .coordinator.ClientWriteResponse\x12M\n" +
-	"\n" +
-	"ClientRead\x12\x1e.coordinator.ClientReadRequest\x1a\x1f.coordinator.ClientReadResponseB\x13Z\x11grpc-server/protob\x06proto3"
+	"\amessage\x18\x03 \x01(\tR\amessage2\xad\x01\n" +
+	"\vCoordinator\x12F\n" +
+	"\tDoCheckIn\x12\x1b.coordinator.CheckInRequest\x1a\x1c.coordinator.CheckInResponse\x12V\n" +
+	"\x0fGetBoardingPass\x12 .coordinator.BoardingPassRequest\x1a!.coordinator.BoardingPassResponseB-Z+coordinator/proto/grpc-server/proto;coordpbb\x06proto3"
 
 var (
 	file_coordinator_proto_rawDescOnce sync.Once
@@ -293,16 +291,16 @@ func file_coordinator_proto_rawDescGZIP() []byte {
 
 var file_coordinator_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_coordinator_proto_goTypes = []any{
-	(*ClientWriteRequest)(nil),  // 0: coordinator.ClientWriteRequest
-	(*ClientWriteResponse)(nil), // 1: coordinator.ClientWriteResponse
-	(*ClientReadRequest)(nil),   // 2: coordinator.ClientReadRequest
-	(*ClientReadResponse)(nil),  // 3: coordinator.ClientReadResponse
+	(*CheckInRequest)(nil),       // 0: coordinator.CheckInRequest
+	(*CheckInResponse)(nil),      // 1: coordinator.CheckInResponse
+	(*BoardingPassRequest)(nil),  // 2: coordinator.BoardingPassRequest
+	(*BoardingPassResponse)(nil), // 3: coordinator.BoardingPassResponse
 }
 var file_coordinator_proto_depIdxs = []int32{
-	0, // 0: coordinator.Coordinator.ClientWrite:input_type -> coordinator.ClientWriteRequest
-	2, // 1: coordinator.Coordinator.ClientRead:input_type -> coordinator.ClientReadRequest
-	1, // 2: coordinator.Coordinator.ClientWrite:output_type -> coordinator.ClientWriteResponse
-	3, // 3: coordinator.Coordinator.ClientRead:output_type -> coordinator.ClientReadResponse
+	0, // 0: coordinator.Coordinator.DoCheckIn:input_type -> coordinator.CheckInRequest
+	2, // 1: coordinator.Coordinator.GetBoardingPass:input_type -> coordinator.BoardingPassRequest
+	1, // 2: coordinator.Coordinator.DoCheckIn:output_type -> coordinator.CheckInResponse
+	3, // 3: coordinator.Coordinator.GetBoardingPass:output_type -> coordinator.BoardingPassResponse
 	2, // [2:4] is the sub-list for method output_type
 	0, // [0:2] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
