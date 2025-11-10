@@ -4,7 +4,7 @@
 // 	protoc        v3.21.12
 // source: broker.proto
 
-package proto
+package brokerpb
 
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
@@ -21,30 +21,29 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type Flight struct {
+type WriteRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Status        string                 `protobuf:"bytes,2,opt,name=status,proto3" json:"status,omitempty"`
-	Gate          string                 `protobuf:"bytes,3,opt,name=gate,proto3" json:"gate,omitempty"`
-	VectorClock   map[string]uint64      `protobuf:"bytes,4,rep,name=vector_clock,json=vectorClock,proto3" json:"vector_clock,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
+	ClientId      string                 `protobuf:"bytes,1,opt,name=client_id,json=clientId,proto3" json:"client_id,omitempty"`
+	FlightId      string                 `protobuf:"bytes,2,opt,name=flight_id,json=flightId,proto3" json:"flight_id,omitempty"`
+	Seat          string                 `protobuf:"bytes,3,opt,name=seat,proto3" json:"seat,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *Flight) Reset() {
-	*x = Flight{}
+func (x *WriteRequest) Reset() {
+	*x = WriteRequest{}
 	mi := &file_broker_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *Flight) String() string {
+func (x *WriteRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*Flight) ProtoMessage() {}
+func (*WriteRequest) ProtoMessage() {}
 
-func (x *Flight) ProtoReflect() protoreflect.Message {
+func (x *WriteRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_broker_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -56,308 +55,33 @@ func (x *Flight) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use Flight.ProtoReflect.Descriptor instead.
-func (*Flight) Descriptor() ([]byte, []int) {
+// Deprecated: Use WriteRequest.ProtoReflect.Descriptor instead.
+func (*WriteRequest) Descriptor() ([]byte, []int) {
 	return file_broker_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *Flight) GetId() string {
+func (x *WriteRequest) GetClientId() string {
 	if x != nil {
-		return x.Id
+		return x.ClientId
 	}
 	return ""
 }
 
-func (x *Flight) GetStatus() string {
-	if x != nil {
-		return x.Status
-	}
-	return ""
-}
-
-func (x *Flight) GetGate() string {
-	if x != nil {
-		return x.Gate
-	}
-	return ""
-}
-
-func (x *Flight) GetVectorClock() map[string]uint64 {
-	if x != nil {
-		return x.VectorClock
-	}
-	return nil
-}
-
-type FlightUpdate struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Flight        *Flight                `protobuf:"bytes,1,opt,name=flight,proto3" json:"flight,omitempty"`
-	Origin        string                 `protobuf:"bytes,2,opt,name=origin,proto3" json:"origin,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *FlightUpdate) Reset() {
-	*x = FlightUpdate{}
-	mi := &file_broker_proto_msgTypes[1]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *FlightUpdate) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*FlightUpdate) ProtoMessage() {}
-
-func (x *FlightUpdate) ProtoReflect() protoreflect.Message {
-	mi := &file_broker_proto_msgTypes[1]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use FlightUpdate.ProtoReflect.Descriptor instead.
-func (*FlightUpdate) Descriptor() ([]byte, []int) {
-	return file_broker_proto_rawDescGZIP(), []int{1}
-}
-
-func (x *FlightUpdate) GetFlight() *Flight {
-	if x != nil {
-		return x.Flight
-	}
-	return nil
-}
-
-func (x *FlightUpdate) GetOrigin() string {
-	if x != nil {
-		return x.Origin
-	}
-	return ""
-}
-
-type FlightRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	FlightId      string                 `protobuf:"bytes,1,opt,name=flight_id,json=flightId,proto3" json:"flight_id,omitempty"`
-	KnownVersion  map[string]uint64      `protobuf:"bytes,2,rep,name=known_version,json=knownVersion,proto3" json:"known_version,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *FlightRequest) Reset() {
-	*x = FlightRequest{}
-	mi := &file_broker_proto_msgTypes[2]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *FlightRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*FlightRequest) ProtoMessage() {}
-
-func (x *FlightRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_broker_proto_msgTypes[2]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use FlightRequest.ProtoReflect.Descriptor instead.
-func (*FlightRequest) Descriptor() ([]byte, []int) {
-	return file_broker_proto_rawDescGZIP(), []int{2}
-}
-
-func (x *FlightRequest) GetFlightId() string {
+func (x *WriteRequest) GetFlightId() string {
 	if x != nil {
 		return x.FlightId
 	}
 	return ""
 }
 
-func (x *FlightRequest) GetKnownVersion() map[string]uint64 {
+func (x *WriteRequest) GetSeat() string {
 	if x != nil {
-		return x.KnownVersion
-	}
-	return nil
-}
-
-type FlightResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Flight        *Flight                `protobuf:"bytes,1,opt,name=flight,proto3" json:"flight,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *FlightResponse) Reset() {
-	*x = FlightResponse{}
-	mi := &file_broker_proto_msgTypes[3]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *FlightResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*FlightResponse) ProtoMessage() {}
-
-func (x *FlightResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_broker_proto_msgTypes[3]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use FlightResponse.ProtoReflect.Descriptor instead.
-func (*FlightResponse) Descriptor() ([]byte, []int) {
-	return file_broker_proto_rawDescGZIP(), []int{3}
-}
-
-func (x *FlightResponse) GetFlight() *Flight {
-	if x != nil {
-		return x.Flight
-	}
-	return nil
-}
-
-type ConsensusProposal struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Resource      string                 `protobuf:"bytes,1,opt,name=resource,proto3" json:"resource,omitempty"`                       // Ej: pista de aterrizaje
-	AssignedTo    string                 `protobuf:"bytes,2,opt,name=assigned_to,json=assignedTo,proto3" json:"assigned_to,omitempty"` // Vuelo asignado
-	Timestamp     int64                  `protobuf:"varint,3,opt,name=timestamp,proto3" json:"timestamp,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ConsensusProposal) Reset() {
-	*x = ConsensusProposal{}
-	mi := &file_broker_proto_msgTypes[4]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ConsensusProposal) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ConsensusProposal) ProtoMessage() {}
-
-func (x *ConsensusProposal) ProtoReflect() protoreflect.Message {
-	mi := &file_broker_proto_msgTypes[4]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ConsensusProposal.ProtoReflect.Descriptor instead.
-func (*ConsensusProposal) Descriptor() ([]byte, []int) {
-	return file_broker_proto_rawDescGZIP(), []int{4}
-}
-
-func (x *ConsensusProposal) GetResource() string {
-	if x != nil {
-		return x.Resource
+		return x.Seat
 	}
 	return ""
 }
 
-func (x *ConsensusProposal) GetAssignedTo() string {
-	if x != nil {
-		return x.AssignedTo
-	}
-	return ""
-}
-
-func (x *ConsensusProposal) GetTimestamp() int64 {
-	if x != nil {
-		return x.Timestamp
-	}
-	return 0
-}
-
-type ConsensusResult struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Committed     bool                   `protobuf:"varint,1,opt,name=committed,proto3" json:"committed,omitempty"`
-	Leader        string                 `protobuf:"bytes,2,opt,name=leader,proto3" json:"leader,omitempty"`
-	Message       string                 `protobuf:"bytes,3,opt,name=message,proto3" json:"message,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ConsensusResult) Reset() {
-	*x = ConsensusResult{}
-	mi := &file_broker_proto_msgTypes[5]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ConsensusResult) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ConsensusResult) ProtoMessage() {}
-
-func (x *ConsensusResult) ProtoReflect() protoreflect.Message {
-	mi := &file_broker_proto_msgTypes[5]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ConsensusResult.ProtoReflect.Descriptor instead.
-func (*ConsensusResult) Descriptor() ([]byte, []int) {
-	return file_broker_proto_rawDescGZIP(), []int{5}
-}
-
-func (x *ConsensusResult) GetCommitted() bool {
-	if x != nil {
-		return x.Committed
-	}
-	return false
-}
-
-func (x *ConsensusResult) GetLeader() string {
-	if x != nil {
-		return x.Leader
-	}
-	return ""
-}
-
-func (x *ConsensusResult) GetMessage() string {
-	if x != nil {
-		return x.Message
-	}
-	return ""
-}
-
-type Ack struct {
+type WriteResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ok            bool                   `protobuf:"varint,1,opt,name=ok,proto3" json:"ok,omitempty"`
 	Message       string                 `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
@@ -365,21 +89,21 @@ type Ack struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *Ack) Reset() {
-	*x = Ack{}
-	mi := &file_broker_proto_msgTypes[6]
+func (x *WriteResponse) Reset() {
+	*x = WriteResponse{}
+	mi := &file_broker_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *Ack) String() string {
+func (x *WriteResponse) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*Ack) ProtoMessage() {}
+func (*WriteResponse) ProtoMessage() {}
 
-func (x *Ack) ProtoReflect() protoreflect.Message {
-	mi := &file_broker_proto_msgTypes[6]
+func (x *WriteResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_broker_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -390,19 +114,19 @@ func (x *Ack) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use Ack.ProtoReflect.Descriptor instead.
-func (*Ack) Descriptor() ([]byte, []int) {
-	return file_broker_proto_rawDescGZIP(), []int{6}
+// Deprecated: Use WriteResponse.ProtoReflect.Descriptor instead.
+func (*WriteResponse) Descriptor() ([]byte, []int) {
+	return file_broker_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *Ack) GetOk() bool {
+func (x *WriteResponse) GetOk() bool {
 	if x != nil {
 		return x.Ok
 	}
 	return false
 }
 
-func (x *Ack) GetMessage() string {
+func (x *WriteResponse) GetMessage() string {
 	if x != nil {
 		return x.Message
 	}
@@ -413,42 +137,16 @@ var File_broker_proto protoreflect.FileDescriptor
 
 const file_broker_proto_rawDesc = "" +
 	"\n" +
-	"\fbroker.proto\x12\x06broker\"\xc8\x01\n" +
-	"\x06Flight\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
-	"\x06status\x18\x02 \x01(\tR\x06status\x12\x12\n" +
-	"\x04gate\x18\x03 \x01(\tR\x04gate\x12B\n" +
-	"\fvector_clock\x18\x04 \x03(\v2\x1f.broker.Flight.VectorClockEntryR\vvectorClock\x1a>\n" +
-	"\x10VectorClockEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x04R\x05value:\x028\x01\"N\n" +
-	"\fFlightUpdate\x12&\n" +
-	"\x06flight\x18\x01 \x01(\v2\x0e.broker.FlightR\x06flight\x12\x16\n" +
-	"\x06origin\x18\x02 \x01(\tR\x06origin\"\xbb\x01\n" +
-	"\rFlightRequest\x12\x1b\n" +
-	"\tflight_id\x18\x01 \x01(\tR\bflightId\x12L\n" +
-	"\rknown_version\x18\x02 \x03(\v2'.broker.FlightRequest.KnownVersionEntryR\fknownVersion\x1a?\n" +
-	"\x11KnownVersionEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x04R\x05value:\x028\x01\"8\n" +
-	"\x0eFlightResponse\x12&\n" +
-	"\x06flight\x18\x01 \x01(\v2\x0e.broker.FlightR\x06flight\"n\n" +
-	"\x11ConsensusProposal\x12\x1a\n" +
-	"\bresource\x18\x01 \x01(\tR\bresource\x12\x1f\n" +
-	"\vassigned_to\x18\x02 \x01(\tR\n" +
-	"assignedTo\x12\x1c\n" +
-	"\ttimestamp\x18\x03 \x01(\x03R\ttimestamp\"a\n" +
-	"\x0fConsensusResult\x12\x1c\n" +
-	"\tcommitted\x18\x01 \x01(\bR\tcommitted\x12\x16\n" +
-	"\x06leader\x18\x02 \x01(\tR\x06leader\x12\x18\n" +
-	"\amessage\x18\x03 \x01(\tR\amessage\"/\n" +
-	"\x03Ack\x12\x0e\n" +
+	"\fbroker.proto\x12\x06broker\"\\\n" +
+	"\fWriteRequest\x12\x1b\n" +
+	"\tclient_id\x18\x01 \x01(\tR\bclientId\x12\x1b\n" +
+	"\tflight_id\x18\x02 \x01(\tR\bflightId\x12\x12\n" +
+	"\x04seat\x18\x03 \x01(\tR\x04seat\"9\n" +
+	"\rWriteResponse\x12\x0e\n" +
 	"\x02ok\x18\x01 \x01(\bR\x02ok\x12\x18\n" +
-	"\amessage\x18\x02 \x01(\tR\amessage2\xbd\x01\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage2>\n" +
 	"\x06Broker\x124\n" +
-	"\x0fBroadcastUpdate\x12\x14.broker.FlightUpdate\x1a\v.broker.Ack\x125\n" +
-	"\x04Read\x12\x15.broker.FlightRequest\x1a\x16.broker.FlightResponse\x12F\n" +
-	"\x10ProposeConsensus\x12\x19.broker.ConsensusProposal\x1a\x17.broker.ConsensusResultB\x13Z\x11grpc-server/protob\x06proto3"
+	"\x05Write\x12\x14.broker.WriteRequest\x1a\x15.broker.WriteResponseB)Z'broker/proto/grpc-server/proto;brokerpbb\x06proto3"
 
 var (
 	file_broker_proto_rawDescOnce sync.Once
@@ -462,34 +160,19 @@ func file_broker_proto_rawDescGZIP() []byte {
 	return file_broker_proto_rawDescData
 }
 
-var file_broker_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
+var file_broker_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
 var file_broker_proto_goTypes = []any{
-	(*Flight)(nil),            // 0: broker.Flight
-	(*FlightUpdate)(nil),      // 1: broker.FlightUpdate
-	(*FlightRequest)(nil),     // 2: broker.FlightRequest
-	(*FlightResponse)(nil),    // 3: broker.FlightResponse
-	(*ConsensusProposal)(nil), // 4: broker.ConsensusProposal
-	(*ConsensusResult)(nil),   // 5: broker.ConsensusResult
-	(*Ack)(nil),               // 6: broker.Ack
-	nil,                       // 7: broker.Flight.VectorClockEntry
-	nil,                       // 8: broker.FlightRequest.KnownVersionEntry
+	(*WriteRequest)(nil),  // 0: broker.WriteRequest
+	(*WriteResponse)(nil), // 1: broker.WriteResponse
 }
 var file_broker_proto_depIdxs = []int32{
-	7, // 0: broker.Flight.vector_clock:type_name -> broker.Flight.VectorClockEntry
-	0, // 1: broker.FlightUpdate.flight:type_name -> broker.Flight
-	8, // 2: broker.FlightRequest.known_version:type_name -> broker.FlightRequest.KnownVersionEntry
-	0, // 3: broker.FlightResponse.flight:type_name -> broker.Flight
-	1, // 4: broker.Broker.BroadcastUpdate:input_type -> broker.FlightUpdate
-	2, // 5: broker.Broker.Read:input_type -> broker.FlightRequest
-	4, // 6: broker.Broker.ProposeConsensus:input_type -> broker.ConsensusProposal
-	6, // 7: broker.Broker.BroadcastUpdate:output_type -> broker.Ack
-	3, // 8: broker.Broker.Read:output_type -> broker.FlightResponse
-	5, // 9: broker.Broker.ProposeConsensus:output_type -> broker.ConsensusResult
-	7, // [7:10] is the sub-list for method output_type
-	4, // [4:7] is the sub-list for method input_type
-	4, // [4:4] is the sub-list for extension type_name
-	4, // [4:4] is the sub-list for extension extendee
-	0, // [0:4] is the sub-list for field type_name
+	0, // 0: broker.Broker.Write:input_type -> broker.WriteRequest
+	1, // 1: broker.Broker.Write:output_type -> broker.WriteResponse
+	1, // [1:2] is the sub-list for method output_type
+	0, // [0:1] is the sub-list for method input_type
+	0, // [0:0] is the sub-list for extension type_name
+	0, // [0:0] is the sub-list for extension extendee
+	0, // [0:0] is the sub-list for field type_name
 }
 
 func init() { file_broker_proto_init() }
@@ -503,7 +186,7 @@ func file_broker_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_broker_proto_rawDesc), len(file_broker_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   9,
+			NumMessages:   2,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

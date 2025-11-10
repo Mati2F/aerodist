@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package datanode;
 
-option go_package = "datanode/proto/grpc-server/proto;dnpb";
+option go_package = "datanode/proto/grpc-server/proto";
 
 message SeatRequest {
   string client_id = 1;

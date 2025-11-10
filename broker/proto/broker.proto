@@ -1,69 +1,20 @@
 syntax = "proto3";
 
 package broker;
-option go_package = "grpc-server/proto";
 
-// ===================================
-// Mensajes relacionados con los vuelos
-// ===================================
+option go_package = "broker/proto/grpc-server/proto";
 
-message Flight {
-  string id = 1;
-  string status = 2;
-  string gate = 3;
-  map<string, uint64> vector_clock = 4;
+message WriteRequest {
+  string client_id = 1;
+  string flight_id = 2;
+  string seat = 3;
 }
 
-message FlightUpdate {
-  Flight flight = 1;
-  string origin = 2;
-}
-
-message FlightRequest {
-  string flight_id = 1;
-  map<string, uint64> known_version = 2;
-}
-
-message FlightResponse {
-  Flight flight = 1;
-}
-
-// ======================
-// Mensajes para Consenso
-// ======================
-
-message ConsensusProposal {
-  string resource = 1;     // Ej: pista de aterrizaje
-  string assigned_to = 2;  // Vuelo asignado
-  int64 timestamp = 3;
-}
-
-message ConsensusResult {
-  bool committed = 1;
-  string leader = 2;
-  string message = 3;
-}
-
-// ====================
-// Mensajes genéricos
-// ====================
-
-message Ack {
+message WriteResponse {
   bool ok = 1;
   string message = 2;
 }
 
-// ====================
-// Servicio del Broker
-// ====================
-
 service Broker {
-  // Difunde una actualización de vuelo a los datanodes
-  rpc BroadcastUpdate(FlightUpdate) returns (Ack);
-
-  // Retorna información de un vuelo (para clientes MR o coordinador)
-  rpc Read(FlightRequest) returns (FlightResponse);
-
-  // Envía una propuesta al sistema de consenso (asignación de pista)
-  rpc ProposeConsensus(ConsensusProposal) returns (ConsensusResult);
+  rpc Write(WriteRequest) returns (WriteResponse);
 }

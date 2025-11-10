@@ -4,7 +4,7 @@
 // - protoc             v3.21.12
 // source: broker.proto
 
-package proto
+package brokerpb
 
 import (
 	context "context"
@@ -19,21 +19,14 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	Broker_BroadcastUpdate_FullMethodName  = "/broker.Broker/BroadcastUpdate"
-	Broker_Read_FullMethodName             = "/broker.Broker/Read"
-	Broker_ProposeConsensus_FullMethodName = "/broker.Broker/ProposeConsensus"
+	Broker_Write_FullMethodName = "/broker.Broker/Write"
 )
 
 // BrokerClient is the client API for Broker service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BrokerClient interface {
-	// Difunde una actualización de vuelo a los datanodes
-	BroadcastUpdate(ctx context.Context, in *FlightUpdate, opts ...grpc.CallOption) (*Ack, error)
-	// Retorna información de un vuelo (para clientes MR o coordinador)
-	Read(ctx context.Context, in *FlightRequest, opts ...grpc.CallOption) (*FlightResponse, error)
-	// Envía una propuesta al sistema de consenso (asignación de pista)
-	ProposeConsensus(ctx context.Context, in *ConsensusProposal, opts ...grpc.CallOption) (*ConsensusResult, error)
+	Write(ctx context.Context, in *WriteRequest, opts ...grpc.CallOption) (*WriteResponse, error)
 }
 
 type brokerClient struct {
@@ -44,30 +37,10 @@ func NewBrokerClient(cc grpc.ClientConnInterface) BrokerClient {
 	return &brokerClient{cc}
 }
 
-func (c *brokerClient) BroadcastUpdate(ctx context.Context, in *FlightUpdate, opts ...grpc.CallOption) (*Ack, error) {
+func (c *brokerClient) Write(ctx context.Context, in *WriteRequest, opts ...grpc.CallOption) (*WriteResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(Ack)
-	err := c.cc.Invoke(ctx, Broker_BroadcastUpdate_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *brokerClient) Read(ctx context.Context, in *FlightRequest, opts ...grpc.CallOption) (*FlightResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(FlightResponse)
-	err := c.cc.Invoke(ctx, Broker_Read_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *brokerClient) ProposeConsensus(ctx context.Context, in *ConsensusProposal, opts ...grpc.CallOption) (*ConsensusResult, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ConsensusResult)
-	err := c.cc.Invoke(ctx, Broker_ProposeConsensus_FullMethodName, in, out, cOpts...)
+	out := new(WriteResponse)
+	err := c.cc.Invoke(ctx, Broker_Write_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -78,12 +51,7 @@ func (c *brokerClient) ProposeConsensus(ctx context.Context, in *ConsensusPropos
 // All implementations must embed UnimplementedBrokerServer
 // for forward compatibility.
 type BrokerServer interface {
-	// Difunde una actualización de vuelo a los datanodes
-	BroadcastUpdate(context.Context, *FlightUpdate) (*Ack, error)
-	// Retorna información de un vuelo (para clientes MR o coordinador)
-	Read(context.Context, *FlightRequest) (*FlightResponse, error)
-	// Envía una propuesta al sistema de consenso (asignación de pista)
-	ProposeConsensus(context.Context, *ConsensusProposal) (*ConsensusResult, error)
+	Write(context.Context, *WriteRequest) (*WriteResponse, error)
 	mustEmbedUnimplementedBrokerServer()
 }
 
@@ -94,14 +62,8 @@ type BrokerServer interface {
 // pointer dereference when methods are called.
 type UnimplementedBrokerServer struct{}
 
-func (UnimplementedBrokerServer) BroadcastUpdate(context.Context, *FlightUpdate) (*Ack, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method BroadcastUpdate not implemented")
-}
-func (UnimplementedBrokerServer) Read(context.Context, *FlightRequest) (*FlightResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method Read not implemented")
-}
-func (UnimplementedBrokerServer) ProposeConsensus(context.Context, *ConsensusProposal) (*ConsensusResult, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ProposeConsensus not implemented")
+func (UnimplementedBrokerServer) Write(context.Context, *WriteRequest) (*WriteResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Write not implemented")
 }
 func (UnimplementedBrokerServer) mustEmbedUnimplementedBrokerServer() {}
 func (UnimplementedBrokerServer) testEmbeddedByValue()                {}
@@ -124,56 +86,20 @@ func RegisterBrokerServer(s grpc.ServiceRegistrar, srv BrokerServer) {
 	s.RegisterService(&Broker_ServiceDesc, srv)
 }
 
-func _Broker_BroadcastUpdate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(FlightUpdate)
+func _Broker_Write_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(WriteRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BrokerServer).BroadcastUpdate(ctx, in)
+		return srv.(BrokerServer).Write(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: Broker_BroadcastUpdate_FullMethodName,
+		FullMethod: Broker_Write_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BrokerServer).BroadcastUpdate(ctx, req.(*FlightUpdate))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _Broker_Read_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(FlightRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BrokerServer).Read(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: Broker_Read_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BrokerServer).Read(ctx, req.(*FlightRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _Broker_ProposeConsensus_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ConsensusProposal)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BrokerServer).ProposeConsensus(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: Broker_ProposeConsensus_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BrokerServer).ProposeConsensus(ctx, req.(*ConsensusProposal))
+		return srv.(BrokerServer).Write(ctx, req.(*WriteRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -186,16 +112,8 @@ var Broker_ServiceDesc = grpc.ServiceDesc{
 	HandlerType: (*BrokerServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
-			MethodName: "BroadcastUpdate",
-			Handler:    _Broker_BroadcastUpdate_Handler,
-		},
-		{
-			MethodName: "Read",
-			Handler:    _Broker_Read_Handler,
-		},
-		{
-			MethodName: "ProposeConsensus",
-			Handler:    _Broker_ProposeConsensus_Handler,
+			MethodName: "Write",
+			Handler:    _Broker_Write_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

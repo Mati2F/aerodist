@@ -4,7 +4,7 @@
 // - protoc             v3.21.12
 // source: coordinator.proto
 
-package coordpb
+package proto
 
 import (
 	context "context"

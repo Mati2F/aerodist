@@ -7,7 +7,7 @@ import (
 	"net"
 	"sync"
 
-	conspb "aerodist/consensus/proto/grpc-server/proto"
+	brokerpb "aerodist/broker/proto/grpc-server/proto"
 	coordpb "aerodist/coordinator/proto/grpc-server/proto"
 	dnpb "aerodist/datanode/proto/grpc-server/proto"
 
@@ -28,8 +28,8 @@ func (c *CoordinatorServer) DoCheckIn(ctx context.Context, req *coordpb.CheckInR
 	}
 	defer conn.Close()
 
-	consClient := conspb.NewConsensusClient(conn)
-	result, err := consClient.Propose(ctx, &conspb.ConsensusProposal{
+	client := brokerpb.NewBrokerClient(conn)
+	result, err := client.Write(ctx, &brokerpb.WriteRequest{
 		ClientId: req.ClientId,
 		FlightId: req.FlightId,
 		Seat:     req.Seat,

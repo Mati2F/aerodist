@@ -4,7 +4,7 @@
 // - protoc             v3.21.12
 // source: datanode.proto
 
-package dnpb
+package proto
 
 import (
 	context "context"

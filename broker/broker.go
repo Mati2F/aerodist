@@ -2,103 +2,50 @@ package main
 
 import (
 	"context"
-	"fmt"
 	"log"
 	"net"
 
-	"google.golang.org/grpc"
+	brokerpb "aerodist/broker/proto/grpc-server/proto"
+	dnpb "aerodist/datanode/proto/grpc-server/proto"
 
-	clientmrpb "aerodist/clientMR/proto/grpc-server/proto"
-	coordpb "aerodist/coordinator/proto/grpc-server/proto"
+	"google.golang.org/grpc"
 )
 
-// BrokerServer implementa el servicio gRPC ClientMRServer
 type BrokerServer struct {
-	clientmrpb.UnimplementedClientMRServer
+	brokerpb.UnimplementedBrokerServer
 }
 
-// DoMonotonicRead implementa la lectura monótona del cliente MR
-func (b *BrokerServer) DoMonotonicRead(ctx context.Context, req *clientmrpb.MonotonicReadRequest) (*clientmrpb.MonotonicReadResponse, error) {
-	log.Printf("[Broker] Cliente %s solicita lectura monótona del vuelo %s", req.ClientId, req.FlightId)
-
-	// Conectarse al Coordinator
-	conn, err := grpc.Dial("localhost:50052", grpc.WithInsecure())
-	if err != nil {
-		log.Printf("[Broker] Error al conectar con Coordinator: %v", err)
-		return nil, err
-	}
-	defer conn.Close()
-
-	coordClient := coordpb.NewCoordinatorClient(conn)
-
-	// Reenvía la solicitud al Coordinator
-	resp, err := coordClient.ClientRead(ctx, &coordpb.ClientReadRequest{
-		ClientId: req.ClientId,
-		FlightId: req.FlightId,
-	})
-	if err != nil {
-		log.Printf("[Broker] Error en lectura del Coordinator: %v", err)
-		return nil, err
-	}
-
-	log.Printf("[Broker] Respuesta del Coordinator: asiento %s (%s)", resp.Seat, resp.Message)
-
-	return &clientmrpb.MonotonicReadResponse{
-		Ok:      resp.Ok,
-		Seat:    resp.Seat,
-		Message: fmt.Sprintf("Lectura monótona desde Broker: %s", resp.Message),
-	}, nil
-}
-
-// DoMonotonicWrite implementa la escritura monótona del cliente MR
-func (b *BrokerServer) DoMonotonicWrite(ctx context.Context, req *clientmrpb.MonotonicWriteRequest) (*clientmrpb.MonotonicWriteResponse, error) {
-	log.Printf("[Broker] Cliente %s solicita escritura monótona: vuelo %s asiento %s",
+func (b *BrokerServer) Write(ctx context.Context, req *brokerpb.WriteRequest) (*brokerpb.WriteResponse, error) {
+	log.Printf("[Broker] Recibida escritura de cliente=%s vuelo=%s asiento=%s",
 		req.ClientId, req.FlightId, req.Seat)
 
-	// Conectarse al Coordinator
-	conn, err := grpc.Dial("localhost:50052", grpc.WithInsecure())
-	if err != nil {
-		log.Printf("[Broker] Error al conectar con Coordinator: %v", err)
-		return nil, err
-	}
-	defer conn.Close()
-
-	coordClient := coordpb.NewCoordinatorClient(conn)
-
-	// Reenvía la escritura al Coordinator
-	resp, err := coordClient.ClientWrite(ctx, &coordpb.ClientWriteRequest{
-		ClientId:  req.ClientId,
-		RequestId: req.RequestId,
-		FlightId:  req.FlightId,
-		Seat:      req.Seat,
-	})
-	if err != nil {
-		log.Printf("[Broker] Error en escritura al Coordinator: %v", err)
-		return nil, err
+	// lista de nodos (puedes agregar más si lo deseas)
+	nodes := []string{"127.0.0.1:50054"}
+	for _, addr := range nodes {
+		conn, err := grpc.Dial(addr, grpc.WithInsecure())
+		if err != nil {
+			log.Printf("[Broker] Error conectando a DataNode %s: %v", addr, err)
+			continue
+		}
+		client := dnpb.NewDataNodeClient(conn)
+		_, err = client.StoreSeat(ctx, &dnpb.SeatRequest{
+			ClientId: req.ClientId,
+			FlightId: req.FlightId,
+			Seat:     req.Seat,
+		})
+		conn.Close()
+		if err != nil {
+			log.Printf("[Broker] Error escribiendo en %s: %v", addr, err)
+		}
 	}
 
-	log.Printf("[Broker] Respuesta del Coordinator: %s", resp.Message)
-
-	return &clientmrpb.MonotonicWriteResponse{
-		Ok:      resp.Ok,
-		Message: fmt.Sprintf("Escritura monótona desde Broker: %s", resp.Message),
-	}, nil
+	return &brokerpb.WriteResponse{Ok: true, Message: "Asiento reservado"}, nil
 }
 
 func main() {
-	lis, err := net.Listen("tcp", ":50051")
-	if err != nil {
-		log.Fatalf("[Broker] Error al escuchar en :50051: %v", err)
-	}
-
+	lis, _ := net.Listen("tcp", ":50053")
 	s := grpc.NewServer()
-	broker := &BrokerServer{}
-
-	// Registrar el servicio ClientMR
-	clientmrpb.RegisterClientMRServer(s, broker)
-
-	log.Println("✅ Broker escuchando en :50051 (servicio ClientMR activo)")
-	if err := s.Serve(lis); err != nil {
-		log.Fatalf("[Broker] Error al iniciar el servidor gRPC: %v", err)
-	}
+	brokerpb.RegisterBrokerServer(s, &BrokerServer{})
+	log.Println("[Broker] Escuchando en :50053")
+	s.Serve(lis)
 }

@@ -4,7 +4,7 @@
 // 	protoc        v3.21.12
 // source: coordinator.proto
 
-package coordpb
+package proto
 
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
@@ -275,7 +275,7 @@ const file_coordinator_proto_rawDesc = "" +
 	"\amessage\x18\x03 \x01(\tR\amessage2\xad\x01\n" +
 	"\vCoordinator\x12F\n" +
 	"\tDoCheckIn\x12\x1b.coordinator.CheckInRequest\x1a\x1c.coordinator.CheckInResponse\x12V\n" +
-	"\x0fGetBoardingPass\x12 .coordinator.BoardingPassRequest\x1a!.coordinator.BoardingPassResponseB-Z+coordinator/proto/grpc-server/proto;coordpbb\x06proto3"
+	"\x0fGetBoardingPass\x12 .coordinator.BoardingPassRequest\x1a!.coordinator.BoardingPassResponseB%Z#coordinator/proto/grpc-server/protob\x06proto3"
 
 var (
 	file_coordinator_proto_rawDescOnce sync.Once

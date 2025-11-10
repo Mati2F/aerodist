@@ -4,7 +4,7 @@
 // 	protoc        v3.21.12
 // source: datanode.proto
 
-package dnpb
+package proto
 
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
@@ -202,7 +202,7 @@ const file_datanode_proto_rawDesc = "" +
 	"\amessage\x18\x03 \x01(\tR\amessage2~\n" +
 	"\bDataNode\x12:\n" +
 	"\tStoreSeat\x12\x15.datanode.SeatRequest\x1a\x16.datanode.SeatResponse\x126\n" +
-	"\aGetSeat\x12\x13.datanode.SeatQuery\x1a\x16.datanode.SeatResponseB'Z%datanode/proto/grpc-server/proto;dnpbb\x06proto3"
+	"\aGetSeat\x12\x13.datanode.SeatQuery\x1a\x16.datanode.SeatResponseB\"Z datanode/proto/grpc-server/protob\x06proto3"
 
 var (
 	file_datanode_proto_rawDescOnce sync.Once

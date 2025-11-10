@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package coordinator;
 
-option go_package = "coordinator/proto/grpc-server/proto;coordpb";
+option go_package = "coordinator/proto/grpc-server/proto";
 
 message CheckInRequest {
   string client_id = 1;
